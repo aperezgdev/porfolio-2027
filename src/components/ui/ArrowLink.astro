@@ -1,0 +1,41 @@
+---
+import ArrowUpRightIcon from "../icons/ArrowUpRightIcon.astro";
+
+interface Props {
+  href: string;
+  class?: string;
+}
+
+const { href, class: className } = Astro.props;
+const isExternal = /^https?:\/\//.test(href);
+const newTabAttributes = isExternal ? { target: "_blank", rel: "noopener" } : {};
+---
+
+<a class:list={["arrow-link", className]} href={href} {...newTabAttributes}>
+  <slot name="icon" />
+  <span><slot /></span>
+  <ArrowUpRightIcon class="arrow-link-arrow" />
+</a>
+
+<style>
+  .arrow-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    line-height: 1.3;
+  }
+  .arrow-link :global(.arrow-link-arrow) {
+    flex: none;
+    width: 0.85em;
+    height: 0.85em;
+    margin-top: 0.15em;
+    opacity: 0.6;
+    transition:
+      transform 0.15s,
+      opacity 0.15s;
+  }
+  .arrow-link:hover :global(.arrow-link-arrow) {
+    opacity: 1;
+    transform: translate(2px, -2px);
+  }
+</style>

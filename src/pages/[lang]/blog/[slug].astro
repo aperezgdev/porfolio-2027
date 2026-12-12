@@ -1,0 +1,87 @@
+---
+import { getCollection, render } from "astro:content";
+import ReadingProgress from "../../../components/blog/ReadingProgress.astro";
+import TagList from "../../../components/ui/TagList.astro";
+import { type Lang, ui } from "../../../i18n/ui";
+import Base from "../../../layouts/Base.astro";
+import { type BlogPost, formatPostMeta } from "../../../lib/blog";
+
+interface Props {
+  post: BlogPost;
+}
+
+export const getStaticPaths = async () => {
+  const posts = await getCollection("blog");
+  return posts.map((post) => ({
+    params: { lang: post.data.language, slug: post.data.id },
+    props: { post },
+  }));
+};
+
+const lang = Astro.params.lang as Lang;
+const { post } = Astro.props;
+const texts = ui[lang];
+const { Content } = await render(post);
+
+const translations = await getCollection(
+  "blog",
+  ({ data }) => data.translationKey === post.data.translationKey,
+);
+const alternates = Object.fromEntries(
+  translations.map(({ data }) => [data.language, `/${data.language}/blog/${data.id}/`]),
+) as Partial<Record<Lang, string>>;
+const otherLang: Lang = lang === "es" ? "en" : "es";
+---
+
+<Base
+  lang={lang}
+  title={`${post.data.title} · Alex Pérez García`}
+  alternates={alternates}
+  languageSwitchFallback={`/${otherLang}/blog/`}
+>
+  <ReadingProgress />
+  <article class="container">
+    <p class="meta">{formatPostMeta(post, lang)}</p>
+    <h1>{post.data.title}</h1>
+    <TagList tags={post.data.tags} size="regular" />
+    <div class="body">
+      <Content />
+    </div>
+    <a class="back" href={`/${lang}/blog/`}>← {texts.blog.title}</a>
+  </article>
+</Base>
+
+<style>
+  article {
+    padding: 4rem 0 3rem;
+    max-width: 70ch;
+  }
+  .meta {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+  h1 {
+    font-size: clamp(1.9rem, 5vw, 2.5rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+  .body {
+    display: grid;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .body :global(p) {
+    line-height: 1.85;
+  }
+  .body :global(h2) {
+    font-size: 1.25rem;
+    letter-spacing: -0.01em;
+    margin-top: 1rem;
+  }
+  .back {
+    color: var(--muted);
+  }
+</style>

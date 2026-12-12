@@ -1,0 +1,63 @@
+---
+import "../styles/global.css";
+import Footer from "../components/layout/Footer.astro";
+import Header from "../components/layout/Header.astro";
+import { type Lang, languageCodes, ui } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  alternates?: Partial<Record<Lang, string>>;
+  languageSwitchFallback?: string;
+}
+
+const { lang, title, alternates, languageSwitchFallback } = Astro.props;
+const texts = ui[lang];
+
+const toAbsoluteUrl = (path: string) => new URL(path, Astro.site).href;
+const currentPathInLang = (targetLang: Lang) =>
+  Astro.url.pathname.replace(`/${lang}/`, `/${targetLang}/`);
+
+const pathsByLang: Partial<Record<Lang, string>> =
+  alternates ?? Object.fromEntries(languageCodes.map((code) => [code, currentPathInLang(code)]));
+
+const otherLang: Lang = lang === "es" ? "en" : "es";
+const languageSwitchHref =
+  pathsByLang[otherLang] ?? languageSwitchFallback ?? currentPathInLang(otherLang);
+const canonicalPath = pathsByLang[lang] ?? Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content={texts.seo.description}>
+    <title>{title ?? texts.seo.title}</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="canonical" href={toAbsoluteUrl(canonicalPath)}>
+    {languageCodes.map(
+      (code) =>
+        pathsByLang[code] && (
+          <link rel="alternate" hreflang={code} href={toAbsoluteUrl(pathsByLang[code])}>
+        ),
+    )}
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href={toAbsoluteUrl(pathsByLang.es ?? canonicalPath)}
+    >
+    <script is:inline>
+      (() => {
+        const savedTheme = localStorage.getItem("theme");
+        const prefersDark = matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = savedTheme || (prefersDark ? "dark" : "light");
+      })();
+    </script>
+  </head>
+  <body>
+    <Header lang={lang} languageSwitchHref={languageSwitchHref} />
+    <main><slot /></main>
+    <Footer />
+  </body>
+</html>

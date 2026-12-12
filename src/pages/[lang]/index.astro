@@ -1,0 +1,67 @@
+---
+import PostList from "../../components/blog/PostList.astro";
+import ExperienceItem from "../../components/home/ExperienceItem.astro";
+import Hero from "../../components/home/Hero.astro";
+import ProjectCard from "../../components/home/ProjectCard.astro";
+import ArrowLink from "../../components/ui/ArrowLink.astro";
+import Button from "../../components/ui/Button.astro";
+import LinkRow from "../../components/ui/LinkRow.astro";
+import Section from "../../components/ui/Section.astro";
+import { type Lang, languageCodes, ui } from "../../i18n/ui";
+import Base from "../../layouts/Base.astro";
+import { getPostsNewestFirst, HOME_POSTS_COUNT } from "../../lib/blog";
+
+export const getStaticPaths = () => languageCodes.map((lang) => ({ params: { lang } }));
+
+const lang = Astro.params.lang as Lang;
+const texts = ui[lang];
+const allPosts = await getPostsNewestFirst(lang);
+const homePosts = allPosts.slice(0, HOME_POSTS_COUNT);
+const hasMorePosts = allPosts.length > homePosts.length;
+const blogLinkLabel = hasMorePosts
+  ? texts.blog.viewAllCount.replace("{n}", String(allPosts.length))
+  : texts.blog.all;
+---
+
+<Base lang={lang}>
+  <Hero lang={lang} />
+
+  <Section id="projects" title={texts.projects.title}>
+    <ul class="project-list">
+      {texts.projects.items.map((project) => (
+        <ProjectCard
+          project={project}
+          codeLabel={texts.projects.code}
+          comingSoonLabel={texts.projects.soon}
+        />
+      ))}
+    </ul>
+  </Section>
+
+  <Section id="blog" title={texts.blog.latest}>
+    <ArrowLink slot="action" href={`/${lang}/blog/`}>{texts.blog.viewAll}</ArrowLink>
+    <PostList posts={homePosts} lang={lang} />
+    <LinkRow>
+      <Button variant="wide" href={`/${lang}/blog/`}>{blogLinkLabel}</Button>
+    </LinkRow>
+  </Section>
+
+  <Section id="experience" title={texts.experience.title}>
+    <ul class="experience-list">
+      {texts.experience.items.map((entry) => <ExperienceItem entry={entry} />)}
+    </ul>
+  </Section>
+</Base>
+
+<style>
+  .project-list,
+  .experience-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .project-list {
+    display: grid;
+    gap: 1rem;
+  }
+</style>

@@ -1,0 +1,91 @@
+---
+import { type Lang, languages, ui } from "../../i18n/ui";
+import BrandMarkIcon from "../icons/BrandMarkIcon.astro";
+import ThemeToggle from "./ThemeToggle.astro";
+
+interface Props {
+  lang: Lang;
+  languageSwitchHref: string;
+}
+
+const { lang, languageSwitchHref } = Astro.props;
+const texts = ui[lang];
+const otherLang: Lang = lang === "es" ? "en" : "es";
+---
+
+<header>
+  <div class="container bar">
+    <a class="brand" href={`/${lang}/`}>
+      <BrandMarkIcon />
+      aperezgdev
+    </a>
+    <nav aria-label="Main">
+      <a href={`/${lang}/blog/`}>{texts.nav.blog}</a>
+    </nav>
+    <div class="tools">
+      <a
+        class="language-switch"
+        href={languageSwitchHref}
+        hreflang={otherLang}
+        lang={otherLang}
+        title={languages[otherLang]}
+      >
+        {otherLang.toUpperCase()}
+      </a>
+      <ThemeToggle label={texts.theme.toggle} />
+    </div>
+  </div>
+</header>
+
+<style>
+  header {
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    height: 3.5rem;
+  }
+  .brand {
+    font-family: var(--mono);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    margin-right: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  nav {
+    display: flex;
+    gap: 1.25rem;
+    font-size: 0.9rem;
+  }
+  nav a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+  nav a:hover {
+    color: var(--fg);
+  }
+  .tools {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .language-switch {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 0.25rem 0.4rem;
+  }
+  @media (max-width: 560px) {
+    nav {
+      display: none;
+    }
+  }
+</style>

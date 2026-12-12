@@ -1,0 +1,50 @@
+---
+interface Props {
+  name: string;
+}
+
+const { name } = Astro.props;
+---
+
+<h1 aria-label={name}><span id="typed-name" aria-hidden="true">{name}</span></h1>
+
+<script is:inline>
+  (() => {
+    const START_DELAY_MS = 250;
+    const KEYSTROKE_DELAY_MS = 45;
+    const CARET_HIDE_DELAY_MS = 2200;
+
+    const nameElement = document.getElementById("typed-name");
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const fullName = nameElement.textContent;
+    let typedCharacters = 0;
+    const caret = document.createElement("span");
+    caret.className = "caret";
+    nameElement.textContent = "";
+    const textNode = document.createTextNode("");
+    nameElement.append(textNode, caret);
+
+    const typeNextCharacter = () => {
+      typedCharacters += 1;
+      textNode.data = fullName.slice(0, typedCharacters);
+      if (typedCharacters < fullName.length) {
+        setTimeout(typeNextCharacter, KEYSTROKE_DELAY_MS);
+      } else {
+        setTimeout(() => caret.remove(), CARET_HIDE_DELAY_MS);
+      }
+    };
+
+    setTimeout(typeNextCharacter, START_DELAY_MS);
+  })();
+</script>
+
+<style>
+  h1 {
+    min-height: 1.1em;
+    font-size: clamp(2.25rem, 7vw, 3.25rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    font-weight: 650;
+  }
+</style>

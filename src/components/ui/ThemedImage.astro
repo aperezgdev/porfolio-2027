@@ -1,0 +1,44 @@
+---
+interface Props {
+  lightSrc: string;
+  darkSrc: string;
+  alt: string;
+  width: number;
+  height: number;
+  class?: string;
+}
+
+const { lightSrc, darkSrc, alt, width, height, class: className } = Astro.props;
+---
+
+<img
+  class:list={["themed-image-light", className]}
+  src={lightSrc}
+  alt={alt}
+  width={width}
+  height={height}
+  loading="lazy"
+>
+<img
+  class:list={["themed-image-dark", className]}
+  src={darkSrc}
+  alt=""
+  width={width}
+  height={height}
+  loading="lazy"
+>
+
+<style>
+  .themed-image-light {
+    display: block;
+  }
+  .themed-image-dark {
+    display: none;
+  }
+  :global(:root[data-theme="dark"]) .themed-image-light {
+    display: none;
+  }
+  :global(:root[data-theme="dark"]) .themed-image-dark {
+    display: block;
+  }
+</style>

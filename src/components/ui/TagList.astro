@@ -1,0 +1,41 @@
+---
+interface Props {
+  tags: readonly string[];
+  size?: "compact" | "regular";
+}
+
+const { tags, size = "compact" } = Astro.props;
+---
+
+<ul class:list={["tag-list", `tag-list-${size}`]}>
+  {tags.map((tag) => <li>{tag}</li>)}
+</ul>
+
+<style>
+  .tag-list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .tag-list li {
+    font-family: var(--mono);
+    color: var(--muted);
+    border: 1px solid var(--line);
+  }
+  .tag-list-compact {
+    margin: 0.5rem 0 0;
+  }
+  .tag-list-compact li {
+    font-size: 0.72rem;
+    padding: 0.05rem 0.45rem;
+  }
+  .tag-list-regular {
+    margin: 0 0 1.5rem;
+  }
+  .tag-list-regular li {
+    font-size: 0.75rem;
+    padding: 0.1rem 0.5rem;
+  }
+</style>

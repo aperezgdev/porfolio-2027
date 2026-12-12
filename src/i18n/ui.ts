@@ -1,0 +1,148 @@
+export const languages = { es: "Español", en: "English" } as const;
+export type Lang = keyof typeof languages;
+export const languageCodes = Object.keys(languages) as Lang[];
+
+export const ui = {
+  es: {
+    seo: {
+      title: "Alex Pérez García · Backend Developer",
+      description:
+        "Portfolio de Alex Pérez García, desarrollador backend. Proyectos, experiencia y blog.",
+    },
+    nav: { blog: "Blog" },
+    theme: { toggle: "Cambiar tema" },
+    hero: {
+      hi: "Hola, soy",
+      role: "Backend Developer",
+      bio: "Más de 3 años creando aplicaciones web con Java y Spring. Ahora exploro Golang y TypeScript.",
+    },
+    experience: {
+      title: "Experiencia",
+      items: [
+        {
+          company: "BBVA Technology",
+          period: "nov 2023 – presente",
+          role: "Backend Developer",
+          text: "Microservicios con Java y Spring centrados en rendimiento y escalabilidad. Diseño y construyo APIs REST.",
+        },
+        {
+          company: "AXPE Consulting",
+          period: "jul 2021 – nov 2023",
+          role: "Backend Developer",
+          text: "Mantenimiento y desarrollo en Java con Spring Boot, sobre todo monolitos, y algo de ayuda en el front.",
+        },
+      ],
+    },
+    projects: {
+      title: "Proyectos",
+      code: "Código",
+      demo: "Ver web",
+      soon: "Próximamente",
+      items: [
+        {
+          name: "Porfolio y blog",
+          text: "Mi sitio personal, donde comparto experiencia, proyectos y lo que voy aprendiendo.",
+          tech: "Astro",
+          href: "https://github.com/aperezgdev/aperezg.dev",
+          demo: "https://aperezg.dev",
+          image: "/projects/porfolio-blog",
+          imageAlt: "Captura de la página de inicio del portfolio",
+          soon: false,
+        },
+        {
+          name: "Comanda",
+          text: "Sistema de pedidos para restaurante: una mesa compartida entre varios comensales, con servicios de pedidos, cocina y analítica comunicados por eventos, y un frontal mínimo para probarlo.",
+          tech: "Go",
+          href: "",
+          demo: "",
+          image: "",
+          imageAlt: "",
+          soon: true,
+        },
+      ],
+    },
+    blog: {
+      title: "Blog",
+      empty: "Todavía no hay entradas. Pronto.",
+      all: "Ir al blog",
+      back: "Volver",
+      readTime: "min de lectura",
+      latest: "Últimos artículos",
+      viewAll: "Ver todos",
+      viewAllCount: "Ver los {n} artículos",
+    },
+    footer: "Hecho con Astro",
+  },
+  en: {
+    seo: {
+      title: "Alex Pérez García · Backend Developer",
+      description:
+        "Portfolio of Alex Pérez García, backend developer. Projects, experience and blog.",
+    },
+    nav: { blog: "Blog" },
+    theme: { toggle: "Toggle theme" },
+    hero: {
+      hi: "Hi, I'm",
+      role: "Backend Developer",
+      bio: "3+ years building web applications with Java and Spring. Now exploring Golang and TypeScript.",
+    },
+    experience: {
+      title: "Experience",
+      items: [
+        {
+          company: "BBVA Technology",
+          period: "Nov 2023 – present",
+          role: "Backend Developer",
+          text: "Microservices with Java and Spring focused on performance and scalability. I design and build REST APIs.",
+        },
+        {
+          company: "AXPE Consulting",
+          period: "Jul 2021 – Nov 2023",
+          role: "Backend Developer",
+          text: "Maintenance and development in Java with Spring Boot, mostly monoliths, with occasional front-end help.",
+        },
+      ],
+    },
+    projects: {
+      title: "Projects",
+      code: "Code",
+      demo: "Visit site",
+      soon: "Coming soon",
+      items: [
+        {
+          name: "Portfolio & blog",
+          text: "My personal site, where I share experience, projects and what I'm learning.",
+          tech: "Astro",
+          href: "https://github.com/aperezgdev/aperezg.dev",
+          demo: "https://aperezg.dev",
+          image: "/projects/porfolio-blog",
+          imageAlt: "Screenshot of the portfolio home page",
+          soon: false,
+        },
+        {
+          name: "Comanda",
+          text: "Restaurant ordering system: a shared table with several diners, ordering, kitchen and analytics services communicating through events, and a minimal front end to try it out.",
+          tech: "Go",
+          href: "",
+          demo: "",
+          image: "",
+          imageAlt: "",
+          soon: true,
+        },
+      ],
+    },
+    blog: {
+      title: "Blog",
+      empty: "No posts yet. Soon.",
+      all: "Go to the blog",
+      back: "Back",
+      readTime: "min read",
+      latest: "Latest posts",
+      viewAll: "View all",
+      viewAllCount: "See all {n} posts",
+    }
+  },
+} as const;
+
+export type Project = (typeof ui)[Lang]["projects"]["items"][number];
+export type ExperienceEntry = (typeof ui)[Lang]["experience"]["items"][number];

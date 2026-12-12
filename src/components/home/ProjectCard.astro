@@ -1,0 +1,178 @@
+---
+import type { Project } from "../../i18n/ui";
+import GithubIcon from "../icons/GithubIcon.astro";
+import ArrowLink from "../ui/ArrowLink.astro";
+import Button from "../ui/Button.astro";
+import TagList from "../ui/TagList.astro";
+import ThemedImage from "../ui/ThemedImage.astro";
+
+interface Props {
+  project: Project;
+  codeLabel: string;
+  comingSoonLabel: string;
+}
+
+const { project, codeLabel, comingSoonLabel } = Astro.props;
+const isComingSoon = project.soon;
+const hasDemo = Boolean(project.demo);
+---
+
+<li class:list={["project-card", { "is-linked": !isComingSoon }]}>
+  <div class="screenshot-frame">
+    {project.image ? (
+      <ThemedImage
+        class="project-screenshot"
+        lightSrc={`${project.image}-light.webp`}
+        darkSrc={`${project.image}-dark.webp`}
+        alt={project.imageAlt}
+        width={800}
+        height={500}
+      />
+    ) : (
+      <div class="screenshot-placeholder" aria-hidden="true">
+        {project.name}
+      </div>
+    )}
+  </div>
+  <div class="info">
+    <div class="title-row">
+      <h3>
+        {isComingSoon ? (
+          project.name
+        ) : (
+          <ArrowLink href={project.demo || project.href}>{project.name}</ArrowLink>
+        )}
+      </h3>
+      <span>{project.tech}</span>
+    </div>
+    <p>{project.text}</p>
+    {isComingSoon && <TagList tags={[comingSoonLabel]} />}
+    {hasDemo && (
+      <div class="actions">
+        <Button href={project.href}>
+          <GithubIcon slot="icon" />
+          {codeLabel}
+        </Button>
+      </div>
+    )}
+  </div>
+</li>
+
+<style>
+  .project-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: 13rem 1fr;
+    gap: 1.4rem;
+    padding: 1.25rem 1.4rem;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    transition:
+      transform 0.2s ease,
+      border-color 0.2s ease;
+  }
+  .project-card p {
+    color: var(--muted);
+  }
+  .project-card :global(a:focus-visible) {
+    outline: none;
+  }
+  .project-card h3 :global(a)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .project-card h3 :global(a) {
+    text-decoration-color: var(--muted);
+  }
+  .screenshot-frame {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    align-self: start;
+  }
+  .screenshot-frame :global(.project-screenshot) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .screenshot-placeholder {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    padding: 0.75rem;
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--muted);
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 1.25rem 1.25rem;
+  }
+  .info {
+    min-width: 0;
+  }
+  .title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 0.25rem;
+  }
+  h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+  .title-row span {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 0.9rem;
+    position: relative;
+    z-index: 1;
+  }
+  .is-linked {
+    cursor: pointer;
+  }
+  .is-linked:hover:not(:has(:global(.button):hover)),
+  .is-linked:focus-within:not(:has(:global(.button):focus-visible)) {
+    transform: translateY(-4px);
+    border-color: var(--fg);
+    h3 :global(a) {
+      text-decoration-color: var(--fg);
+      text-decoration-thickness: 2px;
+    }
+    :global(.arrow-link-arrow) {
+      opacity: 1;
+      transform: translate(2px, -2px);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .is-linked:hover:not(:has(:global(.button):hover)) :global(.project-screenshot),
+    .is-linked:focus-within:not(:has(:global(.button):focus-visible)) :global(.project-screenshot) {
+      transform: scale(1.06);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .is-linked:hover:not(:has(:global(.button):hover)),
+    .is-linked:focus-within:not(:has(:global(.button):focus-visible)) {
+      transform: none;
+    }
+  }
+  @media (max-width: 640px) {
+    .project-card {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+  }
+</style>

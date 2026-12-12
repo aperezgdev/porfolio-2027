@@ -1,0 +1,54 @@
+---
+import type { Lang } from "../../i18n/ui";
+import { ui } from "../../i18n/ui";
+import GithubIcon from "../icons/GithubIcon.astro";
+import LinkedinIcon from "../icons/LinkedinIcon.astro";
+import ArrowLink from "../ui/ArrowLink.astro";
+import LinkRow from "../ui/LinkRow.astro";
+import TypedName from "./TypedName.astro";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { hero } = ui[lang];
+---
+
+<section class="hero container">
+  <p class="hero-greeting">{hero.hi}</p>
+  <TypedName name="Alex Pérez García" />
+  <p class="hero-role">{hero.role}</p>
+  <p class="hero-bio">{hero.bio}</p>
+  <LinkRow>
+    <ArrowLink href="https://github.com/aperezgdev">
+      <GithubIcon slot="icon" />
+      GitHub
+    </ArrowLink>
+    <ArrowLink href="https://linkedin.com/in/aperezgdev">
+      <LinkedinIcon slot="icon" />
+      LinkedIn
+    </ArrowLink>
+  </LinkRow>
+</section>
+
+<style>
+  .hero {
+    padding: 4rem 0 3rem;
+  }
+  .hero-greeting {
+    font-family: var(--mono);
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+  .hero-role {
+    margin-top: 0.75rem;
+    font-size: 1.15rem;
+    color: var(--muted);
+  }
+  .hero-bio {
+    margin-top: 1.5rem;
+    max-width: 34rem;
+  }
+</style>

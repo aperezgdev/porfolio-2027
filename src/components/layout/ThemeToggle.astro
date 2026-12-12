@@ -1,0 +1,52 @@
+---
+import MoonIcon from "../icons/MoonIcon.astro";
+import SunIcon from "../icons/SunIcon.astro";
+
+interface Props {
+  label: string;
+}
+
+const { label } = Astro.props;
+---
+
+<button id="theme-toggle" type="button" aria-label={label} title={label}>
+  <SunIcon />
+  <MoonIcon />
+</button>
+
+<script>
+  const THEME_STORAGE_KEY = "theme";
+
+  document.getElementById("theme-toggle")?.addEventListener("click", () => {
+    const currentTheme = document.documentElement.dataset.theme;
+    const nextTheme = currentTheme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = nextTheme;
+    localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+  });
+</script>
+
+<style>
+  button {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  button:hover {
+    color: var(--fg);
+    background: var(--line);
+  }
+  button :global(.moon-icon) {
+    display: none;
+  }
+  :global(:root[data-theme="dark"]) button :global(.sun-icon) {
+    display: none;
+  }
+  :global(:root[data-theme="dark"]) button :global(.moon-icon) {
+    display: block;
+  }
+</style>

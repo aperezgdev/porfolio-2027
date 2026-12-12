@@ -1,0 +1,71 @@
+---
+import type { Lang } from "../../i18n/ui";
+import { type BlogPost, formatPostMeta } from "../../lib/blog";
+import ArrowLink from "../ui/ArrowLink.astro";
+import TagList from "../ui/TagList.astro";
+
+interface Props {
+  post: BlogPost;
+  lang: Lang;
+  variant?: "preview" | "full";
+}
+
+const { post, lang, variant = "preview" } = Astro.props;
+---
+
+<li class:list={["post-card", `post-card-${variant}`]}>
+  <span class="meta">{formatPostMeta(post, lang)}</span>
+  <ArrowLink href={`/${lang}/blog/${post.data.id}/`}>{post.data.title}</ArrowLink>
+  <p>{post.data.description}</p>
+  <TagList tags={post.data.tags} />
+</li>
+
+<style>
+  .post-card {
+    position: relative;
+    display: grid;
+    gap: 0.15rem;
+    padding: 1.1rem 1.4rem;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    transition:
+      transform 0.2s ease,
+      border-color 0.2s ease;
+  }
+  .post-card :global(a)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .post-card :global(a:focus-visible) {
+    outline: none;
+  }
+  .post-card :global(a) {
+    font-weight: 600;
+  }
+  .post-card-preview :global(a) {
+    font-size: 1.05rem;
+  }
+  .post-card-full :global(a) {
+    font-size: 1.1rem;
+  }
+  .post-card:hover,
+  .post-card:focus-within {
+    transform: translateY(-4px);
+    border-color: var(--fg);
+  }
+  .post-card p {
+    color: var(--muted);
+  }
+  .meta {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .post-card:hover,
+    .post-card:focus-within {
+      transform: none;
+    }
+  }
+</style>

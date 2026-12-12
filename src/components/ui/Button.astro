@@ -1,0 +1,43 @@
+---
+import ArrowLink from "./ArrowLink.astro";
+
+interface Props {
+  href: string;
+  variant?: "light" | "wide";
+}
+
+const { href, variant = "light" } = Astro.props;
+---
+
+<ArrowLink class:list={["button", `button-${variant}`]} href={href}>
+  <slot name="icon" slot="icon" />
+  <slot />
+</ArrowLink>
+
+<style>
+  :global(.button-light) {
+    padding: 0.4rem 0.8rem;
+    border: 1px solid #a8a29e;
+    background: #fff;
+    color: #1c1917;
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition: border-color 0.15s;
+  }
+  :global(.button-light:hover) {
+    border-color: #1c1917;
+    color: #1c1917;
+  }
+  :global(.button-wide) {
+    flex: 1;
+    justify-content: center;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    transition: border-color 0.2s ease;
+  }
+  :global(.button-wide:hover),
+  :global(.button-wide:focus-visible) {
+    border-color: var(--fg);
+  }
+</style>
