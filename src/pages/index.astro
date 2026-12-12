@@ -1,15 +1,24 @@
+---
+import { withBase } from "../lib/url";
+
+const spanishPath = withBase("/es/");
+const englishPath = withBase("/en/");
+---
+
 <!doctype html>
 <html lang="es">
   <head>
     <meta charset="utf-8">
     <title>aperezgdev</title>
-    <link rel="canonical" href="/es/">
-    <noscript><meta http-equiv="refresh" content="0; url=/es/"></noscript>
-    <script is:inline>
-      location.replace(navigator.language.toLowerCase().startsWith("en") ? "/en/" : "/es/");
+    <link rel="canonical" href={spanishPath}>
+    <noscript><meta http-equiv="refresh" content={`0; url=${spanishPath}`}></noscript>
+    <script is:inline define:vars={{ spanishPath, englishPath }}>
+      location.replace(
+        navigator.language.toLowerCase().startsWith("en") ? englishPath : spanishPath,
+      );
     </script>
   </head>
   <body>
-    <a href="/es/">Español</a> · <a href="/en/">English</a>
+    <a href={spanishPath}>Español</a> · <a href={englishPath}>English</a>
   </body>
 </html>

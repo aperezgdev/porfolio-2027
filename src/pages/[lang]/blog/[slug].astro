@@ -5,6 +5,7 @@ import TagList from "../../../components/ui/TagList.astro";
 import { type Lang, ui } from "../../../i18n/ui";
 import Base from "../../../layouts/Base.astro";
 import { type BlogPost, formatPostMeta } from "../../../lib/blog";
+import { withBase } from "../../../lib/url";
 
 interface Props {
   post: BlogPost;
@@ -28,7 +29,7 @@ const translations = await getCollection(
   ({ data }) => data.translationKey === post.data.translationKey,
 );
 const alternates = Object.fromEntries(
-  translations.map(({ data }) => [data.language, `/${data.language}/blog/${data.id}/`]),
+  translations.map(({ data }) => [data.language, withBase(`/${data.language}/blog/${data.id}/`)]),
 ) as Partial<Record<Lang, string>>;
 const otherLang: Lang = lang === "es" ? "en" : "es";
 ---
@@ -37,7 +38,7 @@ const otherLang: Lang = lang === "es" ? "en" : "es";
   lang={lang}
   title={`${post.data.title} · Alex Pérez García`}
   alternates={alternates}
-  languageSwitchFallback={`/${otherLang}/blog/`}
+  languageSwitchFallback={withBase(`/${otherLang}/blog/`)}
 >
   <ReadingProgress />
   <article class="container">
@@ -47,7 +48,7 @@ const otherLang: Lang = lang === "es" ? "en" : "es";
     <div class="body">
       <Content />
     </div>
-    <a class="back" href={`/${lang}/blog/`}>← {texts.blog.title}</a>
+    <a class="back" href={withBase(`/${lang}/blog/`)}>← {texts.blog.title}</a>
   </article>
 </Base>
 

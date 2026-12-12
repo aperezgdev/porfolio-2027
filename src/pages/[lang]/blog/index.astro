@@ -3,6 +3,7 @@ import PostList from "../../../components/blog/PostList.astro";
 import { type Lang, languageCodes, ui } from "../../../i18n/ui";
 import Base from "../../../layouts/Base.astro";
 import { getPostsNewestFirst } from "../../../lib/blog";
+import { withBase } from "../../../lib/url";
 
 export const getStaticPaths = () => languageCodes.map((lang) => ({ params: { lang } }));
 
@@ -19,7 +20,7 @@ const posts = await getPostsNewestFirst(lang);
     ) : (
       <PostList posts={posts} lang={lang} variant="full" />
     )}
-    <a class="back" href={`/${lang}/`}>← {texts.blog.back}</a>
+    <a class="back" href={withBase(`/${lang}/`)}>← {texts.blog.back}</a>
   </section>
 </Base>
 

@@ -1,5 +1,6 @@
 ---
 import { type Lang, languages, ui } from "../../i18n/ui";
+import { withBase } from "../../lib/url";
 import BrandMarkIcon from "../icons/BrandMarkIcon.astro";
 import ThemeToggle from "./ThemeToggle.astro";
 
@@ -15,12 +16,12 @@ const otherLang: Lang = lang === "es" ? "en" : "es";
 
 <header>
   <div class="container bar">
-    <a class="brand" href={`/${lang}/`}>
+    <a class="brand" href={withBase(`/${lang}/`)}>
       <BrandMarkIcon />
       aperezgdev
     </a>
     <nav aria-label="Main">
-      <a href={`/${lang}/blog/`}>{texts.nav.blog}</a>
+      <a href={withBase(`/${lang}/blog/`)}>{texts.nav.blog}</a>
     </nav>
     <div class="tools">
       <a

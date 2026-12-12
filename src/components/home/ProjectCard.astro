@@ -1,5 +1,6 @@
 ---
 import type { Project } from "../../i18n/ui";
+import { withBase } from "../../lib/url";
 import GithubIcon from "../icons/GithubIcon.astro";
 import ArrowLink from "../ui/ArrowLink.astro";
 import Button from "../ui/Button.astro";
@@ -22,8 +23,8 @@ const hasDemo = Boolean(project.demo);
     {project.image ? (
       <ThemedImage
         class="project-screenshot"
-        lightSrc={`${project.image}-light.webp`}
-        darkSrc={`${project.image}-dark.webp`}
+        lightSrc={withBase(`${project.image}-light.webp`)}
+        darkSrc={withBase(`${project.image}-dark.webp`)}
         alt={project.imageAlt}
         width={800}
         height={500}

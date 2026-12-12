@@ -140,7 +140,7 @@ export const ui = {
       latest: "Latest posts",
       viewAll: "View all",
       viewAllCount: "See all {n} posts",
-    }
+    },
   },
 } as const;
 

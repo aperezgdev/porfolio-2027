@@ -1,4 +1,5 @@
 ---
+import { withBase } from "../../lib/url";
 import ArrowUpRightIcon from "../icons/ArrowUpRightIcon.astro";
 
 interface Props {
@@ -8,10 +9,11 @@ interface Props {
 
 const { href, class: className } = Astro.props;
 const isExternal = /^https?:\/\//.test(href);
+const resolvedHref = isExternal ? href : withBase(href);
 const newTabAttributes = isExternal ? { target: "_blank", rel: "noopener" } : {};
 ---
 
-<a class:list={["arrow-link", className]} href={href} {...newTabAttributes}>
+<a class:list={["arrow-link", className]} href={resolvedHref} {...newTabAttributes}>
   <slot name="icon" />
   <span><slot /></span>
   <ArrowUpRightIcon class="arrow-link-arrow" />
