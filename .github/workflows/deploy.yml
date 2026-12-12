@@ -18,8 +18,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      SITE: ${{ vars.SITE_URL || 'https://aperezg.dev' }}
-      BASE: ${{ vars.BASE_PATH || '/' }}
+      SITE: ${{ vars.SITE_URL || 'https://aperezgdev.github.io' }}
+      BASE: ${{ vars.BASE_PATH || '/porfolio-2027' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
