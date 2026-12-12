@@ -28,11 +28,12 @@ const blogLinkLabel = hasMorePosts
 
   <Section id="projects" title={texts.projects.title}>
     <ul class="project-list">
-      {texts.projects.items.map((project) => (
+      {texts.projects.items.map((project, index) => (
         <ProjectCard
           project={project}
           codeLabel={texts.projects.code}
           comingSoonLabel={texts.projects.soon}
+          priority={index === 0}
         />
       ))}
     </ul>

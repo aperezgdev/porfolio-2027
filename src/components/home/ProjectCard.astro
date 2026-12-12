@@ -1,6 +1,6 @@
 ---
 import type { Project } from "../../i18n/ui";
-import { withBase } from "../../lib/url";
+import type { ImageMetadata } from "astro";
 import GithubIcon from "../icons/GithubIcon.astro";
 import ArrowLink from "../ui/ArrowLink.astro";
 import Button from "../ui/Button.astro";
@@ -11,23 +11,31 @@ interface Props {
   project: Project;
   codeLabel: string;
   comingSoonLabel: string;
+  priority?: boolean;
 }
 
-const { project, codeLabel, comingSoonLabel } = Astro.props;
+const images = import.meta.glob<{ default: ImageMetadata }>("../../assets/projects/*.webp", {
+  eager: true,
+});
+
+const { project, codeLabel, comingSoonLabel, priority = false } = Astro.props;
+const imageFor = (theme: "light" | "dark") =>
+  images[`../../assets${project.image}-${theme}.webp`]?.default;
+const lightImage = project.image ? imageFor("light") : undefined;
+const darkImage = project.image ? imageFor("dark") : undefined;
 const isComingSoon = project.soon;
 const hasDemo = Boolean(project.demo);
 ---
 
 <li class:list={["project-card", { "is-linked": !isComingSoon }]}>
   <div class="screenshot-frame">
-    {project.image ? (
+    {lightImage && darkImage ? (
       <ThemedImage
         class="project-screenshot"
-        lightSrc={withBase(`${project.image}-light.webp`)}
-        darkSrc={withBase(`${project.image}-dark.webp`)}
+        lightSrc={lightImage}
+        darkSrc={darkImage}
         alt={project.imageAlt}
-        width={800}
-        height={500}
+        priority={priority}
       />
     ) : (
       <div class="screenshot-placeholder" aria-hidden="true">
