@@ -73,6 +73,12 @@ export const ui = {
       viewAll: "Ver todos",
       viewAllCount: "Ver los {n} artículos",
     },
+    notFound: {
+      title: "Página no encontrada",
+      text: "La página que buscas no existe o se ha movido.",
+      home: "Volver al inicio",
+      blog: "Ir al blog",
+    },
     footer: "Hecho con Astro",
   },
   en: {
@@ -144,6 +150,12 @@ export const ui = {
       latest: "Latest posts",
       viewAll: "View all",
       viewAllCount: "See all {n} posts",
+    },
+    notFound: {
+      title: "Page not found",
+      text: "The page you're looking for doesn't exist or has moved.",
+      home: "Back to home",
+      blog: "Go to the blog",
     },
   },
 } as const;

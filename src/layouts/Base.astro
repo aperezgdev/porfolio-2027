@@ -14,10 +14,20 @@ interface Props {
   type?: "website" | "article";
   article?: { publishedTime: string; tags: readonly string[] };
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  noindex?: boolean;
 }
 
-const { lang, title, description, alternates, languageSwitchFallback, type, article, jsonLd } =
-  Astro.props;
+const {
+  lang,
+  title,
+  description,
+  alternates,
+  languageSwitchFallback,
+  type,
+  article,
+  jsonLd,
+  noindex,
+} = Astro.props;
 const texts = ui[lang];
 
 const currentPathInLang = (targetLang: Lang) =>
@@ -47,6 +57,7 @@ const canonicalPath = pathsByLang[lang] ?? Astro.url.pathname;
       type={type}
       article={article}
       jsonLd={jsonLd}
+      noindex={noindex}
     />
     <script is:inline>
       (() => {

@@ -52,14 +52,18 @@ const xDefaultPath = alternatePaths.es ?? canonicalPath;
 <link rel="apple-touch-icon" href={withBase("/apple-touch-icon.png")}>
 <link rel="sitemap" href={withBase("/sitemap-index.xml")}>
 
-<link rel="canonical" href={canonicalUrl}>
-{languageCodes.map(
-  (code) =>
-    alternatePaths[code] && (
-      <link rel="alternate" hreflang={code} href={toAbsoluteUrl(alternatePaths[code])}>
-    ),
+{!noindex && (
+  <>
+    <link rel="canonical" href={canonicalUrl}>
+    {languageCodes.map(
+      (code) =>
+        alternatePaths[code] && (
+          <link rel="alternate" hreflang={code} href={toAbsoluteUrl(alternatePaths[code])}>
+        ),
+    )}
+    <link rel="alternate" hreflang="x-default" href={toAbsoluteUrl(xDefaultPath)}>
+  </>
 )}
-<link rel="alternate" hreflang="x-default" href={toAbsoluteUrl(xDefaultPath)}>
 
 <meta property="og:type" content={type}>
 <meta property="og:site_name" content={SITE_NAME}>
