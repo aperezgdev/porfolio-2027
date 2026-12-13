@@ -10,6 +10,8 @@ import Section from "../../components/ui/Section.astro";
 import { type Lang, languageCodes, ui } from "../../i18n/ui";
 import Base from "../../layouts/Base.astro";
 import { getPostsNewestFirst, HOME_POSTS_COUNT } from "../../lib/blog";
+import { personJsonLd, SITE_NAME } from "../../lib/seo";
+import { withBase } from "../../lib/url";
 
 export const getStaticPaths = () => languageCodes.map((lang) => ({ params: { lang } }));
 
@@ -21,9 +23,26 @@ const hasMorePosts = allPosts.length > homePosts.length;
 const blogLinkLabel = hasMorePosts
   ? texts.blog.viewAllCount.replace("{n}", String(allPosts.length))
   : texts.blog.all;
+
+const homeUrl = new URL(withBase(`/${lang}/`), Astro.site).href;
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    personJsonLd(homeUrl),
+    {
+      "@type": "WebSite",
+      "@id": `${homeUrl}#website`,
+      name: SITE_NAME,
+      url: homeUrl,
+      description: texts.seo.description,
+      inLanguage: lang,
+      author: { "@id": `${homeUrl}#person` },
+    },
+  ],
+};
 ---
 
-<Base lang={lang}>
+<Base lang={lang} jsonLd={jsonLd}>
   <Hero lang={lang} />
 
   <Section id="projects" title={texts.projects.title}>

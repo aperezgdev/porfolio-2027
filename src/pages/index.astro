@@ -1,16 +1,26 @@
 ---
+import Seo from "../components/layout/Seo.astro";
+import { ui } from "../i18n/ui";
 import { withBase } from "../lib/url";
 
 const spanishPath = withBase("/es/");
 const englishPath = withBase("/en/");
+const texts = ui.es;
 ---
 
 <!doctype html>
 <html lang="es">
   <head>
     <meta charset="utf-8">
-    <title>aperezgdev</title>
-    <link rel="canonical" href={spanishPath}>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{texts.seo.title}</title>
+    <Seo
+      lang="es"
+      title={texts.seo.title}
+      description={texts.seo.description}
+      canonicalPath={spanishPath}
+      alternatePaths={{ es: spanishPath, en: englishPath }}
+    />
     <noscript><meta http-equiv="refresh" content={`0; url=${spanishPath}`}></noscript>
     <script is:inline define:vars={{ spanishPath, englishPath }}>
       location.replace(

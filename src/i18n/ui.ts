@@ -7,7 +7,7 @@ export const ui = {
     seo: {
       title: "Alex Pérez García · Backend Developer",
       description:
-        "Portfolio de Alex Pérez García, desarrollador backend. Proyectos, experiencia y blog.",
+        "Portfolio de Alex Pérez García, desarrollador backend con Java y Spring que explora Go y TypeScript. Proyectos, experiencia y blog sobre desarrollo de software.",
     },
     nav: { blog: "Blog" },
     theme: { toggle: "Cambiar tema" },
@@ -63,6 +63,8 @@ export const ui = {
     },
     blog: {
       title: "Blog",
+      description:
+        "Artículos de Alex Pérez García sobre desarrollo backend, arquitectura de software, diseño de sistemas e IA aplicada al desarrollo.",
       empty: "Todavía no hay entradas. Pronto.",
       all: "Ir al blog",
       back: "Volver",
@@ -77,7 +79,7 @@ export const ui = {
     seo: {
       title: "Alex Pérez García · Backend Developer",
       description:
-        "Portfolio of Alex Pérez García, backend developer. Projects, experience and blog.",
+        "Portfolio of Alex Pérez García, a backend developer working with Java and Spring and exploring Go and TypeScript. Projects, experience and a software development blog.",
     },
     nav: { blog: "Blog" },
     theme: { toggle: "Toggle theme" },
@@ -133,6 +135,8 @@ export const ui = {
     },
     blog: {
       title: "Blog",
+      description:
+        "Posts by Alex Pérez García about backend development, software architecture, system design and AI in software development.",
       empty: "No posts yet. Soon.",
       all: "Go to the blog",
       back: "Back",

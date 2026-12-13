@@ -1,0 +1,92 @@
+---
+import { type Lang, languageCodes } from "../../i18n/ui";
+import { AUTHOR_NAME, DEFAULT_OG_IMAGE, OG_LOCALES, SITE_NAME, THEME_COLORS } from "../../lib/seo";
+import { withBase } from "../../lib/url";
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  canonicalPath: string;
+  alternatePaths?: Partial<Record<Lang, string>>;
+  type?: "website" | "article";
+  article?: { publishedTime: string; tags: readonly string[] };
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  noindex?: boolean;
+}
+
+const {
+  lang,
+  title,
+  description,
+  canonicalPath,
+  alternatePaths = {},
+  type = "website",
+  article,
+  jsonLd,
+  noindex = false,
+} = Astro.props;
+
+const toAbsoluteUrl = (path: string) => new URL(path, Astro.site).href;
+
+const canonicalUrl = toAbsoluteUrl(canonicalPath);
+const imageUrl = toAbsoluteUrl(withBase(DEFAULT_OG_IMAGE.path));
+const alternateLocales = languageCodes
+  .filter((code) => code !== lang && alternatePaths[code])
+  .map((code) => OG_LOCALES[code]);
+const xDefaultPath = alternatePaths.es ?? canonicalPath;
+---
+
+<meta name="description" content={description}>
+<meta name="author" content={AUTHOR_NAME}>
+<meta
+  name="robots"
+  content={noindex ? "noindex, follow" : "index, follow, max-image-preview:large"}
+>
+<meta name="theme-color" media="(prefers-color-scheme: light)" content={THEME_COLORS.light}>
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content={THEME_COLORS.dark}>
+<meta name="generator" content={Astro.generator}>
+
+<link rel="icon" type="image/svg+xml" href={withBase("/favicon.svg")}>
+<link rel="icon" href={withBase("/favicon.ico")} sizes="32x32">
+<link rel="apple-touch-icon" href={withBase("/apple-touch-icon.png")}>
+<link rel="sitemap" href={withBase("/sitemap-index.xml")}>
+
+<link rel="canonical" href={canonicalUrl}>
+{languageCodes.map(
+  (code) =>
+    alternatePaths[code] && (
+      <link rel="alternate" hreflang={code} href={toAbsoluteUrl(alternatePaths[code])}>
+    ),
+)}
+<link rel="alternate" hreflang="x-default" href={toAbsoluteUrl(xDefaultPath)}>
+
+<meta property="og:type" content={type}>
+<meta property="og:site_name" content={SITE_NAME}>
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={canonicalUrl}>
+<meta property="og:locale" content={OG_LOCALES[lang]}>
+{alternateLocales.map((locale) => <meta property="og:locale:alternate" content={locale}>)}
+<meta property="og:image" content={imageUrl}>
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content={String(DEFAULT_OG_IMAGE.width)}>
+<meta property="og:image:height" content={String(DEFAULT_OG_IMAGE.height)}>
+<meta property="og:image:alt" content={DEFAULT_OG_IMAGE.alt}>
+{article && (
+  <>
+    <meta property="article:published_time" content={article.publishedTime}>
+    <meta property="article:author" content={AUTHOR_NAME}>
+    {article.tags.map((tag) => (
+      <meta property="article:tag" content={tag}>
+    ))}
+  </>
+)}
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content={title}>
+<meta name="twitter:description" content={description}>
+<meta name="twitter:image" content={imageUrl}>
+<meta name="twitter:image:alt" content={DEFAULT_OG_IMAGE.alt}>
+
+{jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}

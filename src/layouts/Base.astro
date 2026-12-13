@@ -1,21 +1,25 @@
 ---
-import { withBase } from "../lib/url";
 import "../styles/global.css";
 import Footer from "../components/layout/Footer.astro";
 import Header from "../components/layout/Header.astro";
+import Seo from "../components/layout/Seo.astro";
 import { type Lang, languageCodes, ui } from "../i18n/ui";
 
 interface Props {
   lang: Lang;
   title?: string;
+  description?: string;
   alternates?: Partial<Record<Lang, string>>;
   languageSwitchFallback?: string;
+  type?: "website" | "article";
+  article?: { publishedTime: string; tags: readonly string[] };
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
-const { lang, title, alternates, languageSwitchFallback } = Astro.props;
+const { lang, title, description, alternates, languageSwitchFallback, type, article, jsonLd } =
+  Astro.props;
 const texts = ui[lang];
 
-const toAbsoluteUrl = (path: string) => new URL(path, Astro.site).href;
 const currentPathInLang = (targetLang: Lang) =>
   Astro.url.pathname.replace(`/${lang}/`, `/${targetLang}/`);
 
@@ -33,21 +37,17 @@ const canonicalPath = pathsByLang[lang] ?? Astro.url.pathname;
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content={texts.seo.description}>
     <title>{title ?? texts.seo.title}</title>
-    <link rel="icon" type="image/svg+xml" href={withBase("/favicon.svg")}>
-    <link rel="canonical" href={toAbsoluteUrl(canonicalPath)}>
-    {languageCodes.map(
-      (code) =>
-        pathsByLang[code] && (
-          <link rel="alternate" hreflang={code} href={toAbsoluteUrl(pathsByLang[code])}>
-        ),
-    )}
-    <link
-      rel="alternate"
-      hreflang="x-default"
-      href={toAbsoluteUrl(pathsByLang.es ?? canonicalPath)}
-    >
+    <Seo
+      lang={lang}
+      title={title ?? texts.seo.title}
+      description={description ?? texts.seo.description}
+      canonicalPath={canonicalPath}
+      alternatePaths={pathsByLang}
+      type={type}
+      article={article}
+      jsonLd={jsonLd}
+    />
     <script is:inline>
       (() => {
         const savedTheme = localStorage.getItem("theme");
