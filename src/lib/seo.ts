@@ -8,12 +8,22 @@ export const AUTHOR_PROFILES = [
   "https://linkedin.com/in/aperezgdev",
 ];
 
-export const DEFAULT_OG_IMAGE = {
+export interface OgImage {
+  path: string;
+  alt: string;
+}
+
+export const OG_IMAGE_SIZE = { width: 1200, height: 630 };
+
+export const DEFAULT_OG_IMAGE: OgImage = {
   path: "/og-image.png",
-  width: 1200,
-  height: 630,
   alt: "Alex Pérez García · Backend Developer",
 };
+
+export const postOgImage = (lang: Lang, slug: string, title: string): OgImage => ({
+  path: `/og/${lang}/${slug}.png`,
+  alt: title,
+});
 
 export const OG_LOCALES: Record<Lang, string> = { es: "es_ES", en: "en_GB" };
 

@@ -5,7 +5,7 @@ import TagList from "../../../components/ui/TagList.astro";
 import { type Lang, ui } from "../../../i18n/ui";
 import Base from "../../../layouts/Base.astro";
 import { type BlogPost, formatPostMeta } from "../../../lib/blog";
-import { DEFAULT_OG_IMAGE, personJsonLd } from "../../../lib/seo";
+import { personJsonLd, postOgImage } from "../../../lib/seo";
 import { withBase } from "../../../lib/url";
 
 interface Props {
@@ -34,6 +34,7 @@ const alternates = Object.fromEntries(
 ) as Partial<Record<Lang, string>>;
 const otherLang: Lang = lang === "es" ? "en" : "es";
 
+const ogImage = postOgImage(lang, post.data.id, post.data.title);
 const toAbsoluteUrl = (path: string) => new URL(withBase(path), Astro.site).href;
 const homeUrl = toAbsoluteUrl(`/${lang}/`);
 const postUrl = toAbsoluteUrl(`/${lang}/blog/${post.data.id}/`);
@@ -47,7 +48,7 @@ const jsonLd = {
   keywords: post.data.tags.join(", "),
   url: postUrl,
   mainEntityOfPage: postUrl,
-  image: toAbsoluteUrl(DEFAULT_OG_IMAGE.path),
+  image: toAbsoluteUrl(ogImage.path),
   author: personJsonLd(homeUrl),
 };
 ---
@@ -60,6 +61,7 @@ const jsonLd = {
   languageSwitchFallback={withBase(`/${otherLang}/blog/`)}
   type="article"
   article={{ publishedTime: post.data.publishedDate, tags: post.data.tags }}
+  image={ogImage}
   jsonLd={jsonLd}
 >
   <ReadingProgress />

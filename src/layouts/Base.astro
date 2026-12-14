@@ -4,6 +4,7 @@ import Footer from "../components/layout/Footer.astro";
 import Header from "../components/layout/Header.astro";
 import Seo from "../components/layout/Seo.astro";
 import { type Lang, languageCodes, ui } from "../i18n/ui";
+import type { OgImage } from "../lib/seo";
 
 interface Props {
   lang: Lang;
@@ -14,6 +15,7 @@ interface Props {
   type?: "website" | "article";
   article?: { publishedTime: string; tags: readonly string[] };
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  image?: OgImage;
   noindex?: boolean;
 }
 
@@ -26,6 +28,7 @@ const {
   type,
   article,
   jsonLd,
+  image,
   noindex,
 } = Astro.props;
 const texts = ui[lang];
@@ -57,6 +60,7 @@ const canonicalPath = pathsByLang[lang] ?? Astro.url.pathname;
       type={type}
       article={article}
       jsonLd={jsonLd}
+      image={image}
       noindex={noindex}
     />
     <script is:inline>
