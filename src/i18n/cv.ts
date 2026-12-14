@@ -35,8 +35,6 @@ interface CvContent {
     education: string;
     certifications: string;
     languages: string;
-    download: string;
-    showEmail: string;
   };
   headline: string;
   location: string;
@@ -70,8 +68,6 @@ export const cv: Record<Lang, CvContent> = {
       education: "Formación",
       certifications: "Cursos certificados",
       languages: "Idiomas",
-      download: "Descargar PDF",
-      showEmail: "Mostrar email",
     },
     headline: "Java & Spring Boot · Microservicios · APIs REST · DDD & Clean Architecture",
     location: "Bilbao, España · remoto o híbrido",
@@ -152,8 +148,6 @@ export const cv: Record<Lang, CvContent> = {
       education: "Education",
       certifications: "Certified courses",
       languages: "Languages",
-      download: "Download PDF",
-      showEmail: "Show email",
     },
     headline: "Java & Spring Boot · Microservices · REST APIs · DDD & Clean Architecture",
     location: "Bilbao, Spain · remote or hybrid",

@@ -1,23 +1,17 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { dirname, extname, join } from "node:path";
-import { chromium, type Page } from "playwright-core";
+import { dirname, join } from "node:path";
+import { getViteConfig } from "astro/config";
+import { chromium } from "playwright-core";
+import { createServer } from "vite";
+import astroConfig from "../astro.config.mjs";
 import { CV_PDF_PATHS } from "../src/i18n/cv.ts";
+import type { Lang } from "../src/i18n/ui.ts";
 
-const DIST_DIR = "dist";
 const PUBLIC_DIR = "public";
-const ORIGIN = "http://cv.localhost";
+const FONT_DIR = "node_modules/@fontsource/jetbrains-mono/files";
+const FONT_WEIGHTS = [400, 700];
 const BROWSER_CHANNELS = ["chrome", "msedge"];
-const CONTENT_TYPES: Record<string, string> = {
-  ".html": "text/html; charset=utf-8",
-  ".css": "text/css",
-  ".js": "text/javascript",
-  ".svg": "image/svg+xml",
-  ".png": "image/png",
-  ".webp": "image/webp",
-  ".ico": "image/x-icon",
-  ".woff": "font/woff",
-  ".woff2": "font/woff2",
-};
+const ASTRO_DEV_APP_READY = Symbol.for("astro.devServerAppReady");
 
 const launchBrowser = async () => {
   const executablePath = process.env.CHROME_PATH;
@@ -33,41 +27,36 @@ const launchBrowser = async () => {
   );
 };
 
-const revealEmails = async (page: Page) => {
-  await page.$$eval("button.protected-email", (buttons) => {
-    for (const button of buttons) (button as HTMLButtonElement).click();
-  });
-  const emails = await page.$$eval("a.protected-email", (links) =>
-    links.map((link) => link.textContent ?? ""),
+const fontFaces = async () => {
+  const faces = await Promise.all(
+    FONT_WEIGHTS.map(async (weight) => {
+      const font = await readFile(join(FONT_DIR, `jetbrains-mono-latin-${weight}-normal.woff2`));
+      return `@font-face { font-family: "JetBrains Mono"; font-weight: ${weight}; src: url(data:font/woff2;base64,${font.toString("base64")}) format("woff2"); }`;
+    }),
   );
-  if (emails.length === 0 || emails.some((email) => !email.includes("@"))) {
-    throw new Error("The protected email could not be revealed before printing.");
-  }
+  return faces.join("\n");
 };
 
 const countPages = (pdf: Buffer) => pdf.toString("latin1").match(/\/Type\s*\/Page\b/g)?.length ?? 0;
 
+const siteUrl = new URL(astroConfig.base ?? "/", astroConfig.site).href;
+const viteConfig = await getViteConfig({
+  appType: "custom",
+  logLevel: "warn",
+  server: { middlewareMode: true, hmr: false },
+})({ command: "serve", mode: "development" });
+const vite = await createServer(viteConfig);
 const browser = await launchBrowser();
 
 try {
+  const { renderCv } = await vite.ssrLoadModule("/scripts/cv-render.ts");
+  const fonts = await fontFaces();
   const page = await browser.newPage();
-  await page.route(`${ORIGIN}/**`, async (route) => {
-    const pathname = decodeURIComponent(new URL(route.request().url()).pathname);
-    const filePath = join(DIST_DIR, pathname.endsWith("/") ? `${pathname}index.html` : pathname);
-    try {
-      await route.fulfill({
-        body: await readFile(filePath),
-        contentType: CONTENT_TYPES[extname(filePath)] ?? "application/octet-stream",
-      });
-    } catch {
-      await route.fulfill({ status: 404 });
-    }
-  });
 
   for (const [lang, pdfPath] of Object.entries(CV_PDF_PATHS)) {
-    await page.goto(`${ORIGIN}/${lang}/cv/`, { waitUntil: "networkidle" });
+    await page.setContent(await renderCv(lang as Lang, siteUrl));
+    await page.addStyleTag({ content: fonts });
     await page.evaluate(() => document.fonts.ready);
-    await revealEmails(page);
     const pdf = await page.pdf({ printBackground: true, preferCSSPageSize: true });
 
     const outputPath = join(PUBLIC_DIR, pdfPath);
@@ -80,6 +69,8 @@ try {
   }
 } finally {
   await browser.close();
+  await Reflect.get(vite, ASTRO_DEV_APP_READY);
+  await vite.close();
 }
 
 if (process.exitCode) console.error("The CV should fit on one page.");
