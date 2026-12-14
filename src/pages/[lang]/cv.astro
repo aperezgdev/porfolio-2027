@@ -25,6 +25,7 @@ const after = (text: string) => ` · ${text}`;
 
 const withoutTrailingSlash = (url: string) => url.replace(/\/$/, "");
 const siteUrl = new URL(withBase("/"), Astro.site).href;
+const pdfUrl = new URL(withBase(CV_PDF_PATHS[lang]), Astro.site).href;
 const contactLinks = [siteUrl, ...AUTHOR_PROFILES].map((href) => ({
   href,
   label: withoutTrailingSlash(href),
@@ -34,7 +35,7 @@ const contactLinks = [siteUrl, ...AUTHOR_PROFILES].map((href) => ({
 <Base lang={lang} title={`${labels.title} · ${AUTHOR_NAME}`} description={labels.description}>
   <div class="cv-page container">
     <div class="toolbar">
-      <ArrowLink href={CV_PDF_PATHS[lang]}>{labels.download}</ArrowLink>
+      <ArrowLink href={pdfUrl}>{labels.download}</ArrowLink>
     </div>
 
     <article class="cv">
