@@ -14,7 +14,7 @@ export const ui = {
     hero: {
       hi: "Hola, soy",
       role: "Backend Developer",
-      bio: "Más de 3 años creando aplicaciones web con Java y Spring. Ahora exploro Golang y TypeScript.",
+      bio: "Más de 4 años creando aplicaciones web con Java y Spring. Ahora exploro Golang y TypeScript.",
     },
     experience: {
       title: "Experiencia",
@@ -27,7 +27,7 @@ export const ui = {
         },
         {
           company: "AXPE Consulting",
-          period: "jul 2021 – nov 2023",
+          period: "jun 2022 – nov 2023",
           role: "Backend Developer",
           text: "Mantenimiento y desarrollo en Java con Spring Boot, sobre todo monolitos, y algo de ayuda en el front.",
         },
@@ -92,7 +92,7 @@ export const ui = {
     hero: {
       hi: "Hi, I'm",
       role: "Backend Developer",
-      bio: "3+ years building web applications with Java and Spring. Now exploring Golang and TypeScript.",
+      bio: "4+ years building web applications with Java and Spring. Now exploring Golang and TypeScript.",
     },
     experience: {
       title: "Experience",
@@ -105,7 +105,7 @@ export const ui = {
         },
         {
           company: "AXPE Consulting",
-          period: "Jul 2021 – Nov 2023",
+          period: "Jun 2022 – Nov 2023",
           role: "Backend Developer",
           text: "Maintenance and development in Java with Spring Boot, mostly monoliths, with occasional front-end help.",
         },

@@ -9,12 +9,15 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "cv:pdf": "astro build && node scripts/cv-pdf.ts",
     "preview": "astro preview",
     "astro": "astro",
     "format": "biome format --write .",
     "lint": "biome lint .",
     "check": "biome check --write .",
-    "ci": "biome ci ."
+    "ci": "biome ci .",
+    "preview:cf": "wrangler pages dev ./dist",
+    "deploy": "astro build && wrangler pages deploy ./dist"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
@@ -24,6 +27,8 @@
     "sharp": "^0.35.6"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.10"
+    "@biomejs/biome": "2.6.10",
+    "playwright-core": "^1.66.0",
+    "wrangler": "^4.173.1"
   }
 }

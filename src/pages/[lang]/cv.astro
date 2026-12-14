@@ -1,0 +1,364 @@
+---
+import "@fontsource/jetbrains-mono/400.css";
+import "@fontsource/jetbrains-mono/700.css";
+import ArrowLink from "../../components/ui/ArrowLink.astro";
+import ProtectedEmail from "../../components/ui/ProtectedEmail.astro";
+import { CV_PDF_PATHS, cv } from "../../i18n/cv";
+import { type Lang, languageCodes, ui } from "../../i18n/ui";
+import Base from "../../layouts/Base.astro";
+import { createTermKeeper, escapeHtml } from "../../lib/keep-terms";
+import { AUTHOR_JOB_TITLE, AUTHOR_NAME, AUTHOR_PROFILES } from "../../lib/seo";
+import { withBase } from "../../lib/url";
+
+export const getStaticPaths = () => languageCodes.map((lang) => ({ params: { lang } }));
+
+const lang = Astro.params.lang as Lang;
+const texts = ui[lang];
+const content = cv[lang];
+const { labels } = content;
+
+const keepTerms = createTermKeeper([
+  ...content.skills.flatMap(({ items }) => items),
+  ...content.keepTogether,
+]);
+const after = (text: string) => ` · ${text}`;
+
+const withoutTrailingSlash = (url: string) => url.replace(/\/$/, "");
+const siteUrl = new URL(withBase("/"), Astro.site).href;
+const contactLinks = [siteUrl, ...AUTHOR_PROFILES].map((href) => ({
+  href,
+  label: withoutTrailingSlash(href),
+}));
+---
+
+<Base lang={lang} title={`${labels.title} · ${AUTHOR_NAME}`} description={labels.description}>
+  <div class="cv-page container">
+    <div class="toolbar">
+      <ArrowLink href={CV_PDF_PATHS[lang]}>{labels.download}</ArrowLink>
+    </div>
+
+    <article class="cv">
+      <div class="cv-header">
+        <div>
+          <h1>{AUTHOR_NAME}</h1>
+          <p class="role">{AUTHOR_JOB_TITLE}</p>
+          <p class="headline" set:html={keepTerms(content.headline)} />
+        </div>
+        <ul class="contact">
+          <li>{content.location}</li>
+          <li>
+            <ProtectedEmail label={labels.showEmail} />
+          </li>
+          {contactLinks.map(({ href, label }) => (
+            <li>
+              <a href={href}>{label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <section class="block">
+        <h2>{labels.profile}</h2>
+        <p set:html={keepTerms(content.profile)} />
+      </section>
+
+      <div class="columns">
+        <div class="main">
+          <section class="block">
+            <h2>{labels.experience}</h2>
+            <ul class="entries">
+              {texts.experience.items.map((entry) => {
+                const highlights = content.experienceHighlights[entry.company];
+                return (
+                  <li>
+                    <p>
+                      <strong>
+                        {entry.role} · {entry.company}
+                      </strong>
+                      <span class="muted">{after(entry.period)}</span>
+                    </p>
+                    {highlights ? (
+                      <ul class="highlights">
+                        {highlights.map((highlight) => (
+                          <li set:html={keepTerms(highlight)} />
+                        ))}
+                      </ul>
+                    ) : (
+                      <p>{entry.text}</p>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+
+          <section class="block">
+            <h2>{labels.projects}</h2>
+            <ul class="entries">
+              {texts.projects.items
+                .filter((project) => !project.soon)
+                .map((project) => (
+                  <li>
+                    <p>
+                      <strong>{project.name}</strong>
+                      <span class="muted">
+                        {after(content.projectStack[project.name] ?? project.tech)}
+                      </span>
+                    </p>
+                    <p set:html={keepTerms(project.text)} />
+                    {(project.demo || project.href) && (
+                      <a class="muted" href={project.demo || project.href}>
+                        {withoutTrailingSlash(project.demo || project.href)}
+                      </a>
+                    )}
+                  </li>
+                ))}
+            </ul>
+          </section>
+
+          {content.education.length > 0 && (
+            <section class="block">
+              <h2>{labels.education}</h2>
+              <ul class="entries">
+                {content.education.map(({ title, center, period, detail }) => (
+                  <li>
+                    <p>
+                      <strong>{title}</strong>
+                      <span class="muted">{after(period)}</span>
+                    </p>
+                    <p>{center}</p>
+                    {detail && <p class="muted" set:html={keepTerms(detail)} />}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </div>
+
+        <aside class="side">
+          <section class="block">
+            <h2>{labels.skills}</h2>
+            <dl class="skills">
+              {content.skills.map(({ group, items }) => (
+                <div>
+                  <dt>{group}</dt>
+                  <dd set:html={keepTerms(items.join(" · "))} />
+                </div>
+              ))}
+            </dl>
+          </section>
+
+          <section class="block">
+            <h2>{labels.learning}</h2>
+            <ul class="plain">
+              {content.learning.map((topic) => <li set:html={keepTerms(topic)} />)}
+            </ul>
+          </section>
+
+          {content.languages.length > 0 && (
+            <section class="block">
+              <h2>{labels.languages}</h2>
+              <ul class="plain">
+                {content.languages.map(({ name, level }) => (
+                  <li>
+                    {name} <span class="muted">· {level}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </aside>
+      </div>
+
+      {content.certifications.length > 0 && (
+        <section class="block">
+          <h2>{labels.certifications}</h2>
+          <ul class="plain">
+            {content.certifications.map(({ title, issuer, date }) => (
+              <li
+                set:html={keepTerms(
+                  title,
+                  `<span class="muted">${escapeHtml(after(`${issuer} · ${date}`))}</span>`,
+                )}
+              />
+            ))}
+          </ul>
+        </section>
+      )}
+    </article>
+  </div>
+</Base>
+
+<style>
+  .cv-page {
+    padding: 3rem 0;
+    display: grid;
+    gap: 1.25rem;
+  }
+  .toolbar {
+    display: flex;
+    justify-content: flex-end;
+    font-size: 0.9rem;
+  }
+  .cv {
+    font-family: "JetBrains Mono", var(--mono);
+    font-size: 0.85rem;
+    line-height: 1.55;
+    padding: 2.5rem;
+    border: 1px solid var(--line);
+    background: var(--bg);
+  }
+  .cv :global(a) {
+    text-decoration: none;
+  }
+  .cv-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1.5rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--line);
+  }
+  h1 {
+    font-size: 1.9rem;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+  .role {
+    margin-top: 0.35rem;
+    font-weight: 700;
+  }
+  .headline {
+    color: var(--muted);
+  }
+  .contact {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    text-align: right;
+    color: var(--muted);
+  }
+  .contact li {
+    white-space: nowrap;
+  }
+  .block {
+    margin-top: 1.25rem;
+  }
+  h2::before {
+    content: "";
+    display: inline-block;
+    width: 1.6ch;
+    height: 0.8em;
+    margin-right: 1ch;
+    background-color: currentColor;
+    mask:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 15 7 1M9 15l5-14' stroke='black' stroke-width='1.6' fill='none'/%3E%3C/svg%3E")
+      no-repeat center / contain;
+  }
+  h2 {
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+  .columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 17rem;
+    gap: 2rem;
+  }
+  .entries,
+  .plain {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem;
+  }
+  .plain {
+    gap: 0.2rem;
+  }
+  .cv :global(.term) {
+    white-space: nowrap;
+  }
+  .cv :global(.muted) {
+    color: var(--muted);
+  }
+  .highlights {
+    margin: 0.2rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.2rem;
+  }
+  .highlights li {
+    padding-left: 2ch;
+    text-indent: -2ch;
+  }
+  .highlights li::before {
+    content: "- ";
+    color: var(--muted);
+  }
+  .skills {
+    margin: 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+  .skills dt {
+    font-weight: 700;
+  }
+  .skills dd {
+    margin: 0;
+  }
+  @media (max-width: 700px) {
+    .cv {
+      padding: 1.5rem;
+    }
+    .cv-header,
+    .columns {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    .contact {
+      text-align: left;
+    }
+  }
+
+  @media print {
+    @page {
+      size: A4;
+      margin: 0;
+    }
+    :global(html:root),
+    :global(html:root[data-theme]) {
+      --bg: #ffffff;
+      --fg: #1c1917;
+      --muted: #5f5a56;
+      --line: #d6d3d1;
+      color-scheme: light;
+    }
+    .cv-page,
+    .cv-page :global(*) {
+      animation: none;
+      transition: none;
+      outline: none;
+    }
+    :global(body > header),
+    :global(body > footer),
+    .toolbar {
+      display: none;
+    }
+    .cv-page {
+      width: auto;
+      padding: 0;
+    }
+    .cv {
+      border: 0;
+      padding: 11mm 14mm;
+      font-size: 8.2pt;
+    }
+    .block {
+      margin-top: 0.9rem;
+    }
+  }
+</style>

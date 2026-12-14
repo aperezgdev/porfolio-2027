@@ -1,0 +1,54 @@
+---
+import { CONTACT_EMAIL } from "../../lib/contact";
+
+interface Props {
+  label: string;
+  class?: string;
+}
+
+const { label, class: className } = Astro.props;
+const reverse = (value: string) => [...value].reverse().join("");
+const [user, domain] = CONTACT_EMAIL.split("@");
+---
+
+<button
+  type="button"
+  class:list={["protected-email", className]}
+  data-user={reverse(user)}
+  data-domain={reverse(domain)}
+>
+  {label}
+</button>
+
+<script>
+  const reverse = (value: string) => [...value].reverse().join("");
+
+  for (const button of document.querySelectorAll<HTMLButtonElement>("button.protected-email")) {
+    button.addEventListener("click", () => {
+      const email = `${reverse(button.dataset.user ?? "")}@${reverse(button.dataset.domain ?? "")}`;
+      const link = document.createElement("a");
+      link.className = button.className;
+      link.href = `mailto:${email}`;
+      link.textContent = email;
+      button.replaceWith(link);
+      link.focus();
+    });
+  }
+</script>
+
+<style>
+  .protected-email {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+    text-underline-offset: 3px;
+  }
+  .protected-email:hover {
+    text-decoration-color: var(--accent);
+  }
+</style>
