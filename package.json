@@ -16,8 +16,8 @@
     "lint": "biome lint .",
     "check": "biome check --write .",
     "ci": "biome ci .",
-    "preview:cf": "wrangler pages dev ./dist",
-    "deploy": "astro build && wrangler pages deploy ./dist"
+    "preview:cf": "wrangler dev",
+    "deploy": "astro build && wrangler deploy"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
