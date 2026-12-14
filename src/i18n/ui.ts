@@ -15,6 +15,8 @@ export const ui = {
       hi: "Hola, soy",
       role: "Backend Developer",
       bio: "Más de 4 años creando aplicaciones web con Java y Spring. Ahora exploro Golang y TypeScript.",
+      cv: "CV",
+      email: "Email",
     },
     experience: {
       title: "Experiencia",
@@ -93,6 +95,8 @@ export const ui = {
       hi: "Hi, I'm",
       role: "Backend Developer",
       bio: "4+ years building web applications with Java and Spring. Now exploring Golang and TypeScript.",
+      cv: "CV",
+      email: "Email",
     },
     experience: {
       title: "Experience",
