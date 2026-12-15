@@ -1,43 +1,33 @@
-# Astro Starter Kit: Minimal
+# aperezg.dev
+
+Portfolio y blog de Alex Pérez García, en español e inglés: [aperezg.dev](https://aperezg.dev/).
+
+Es un sitio estático hecho con [Astro](https://astro.build) y desplegado en Cloudflare Workers.
+
+## Desarrollo
+
+Requiere Node.js 22.22 o superior y pnpm.
 
 ```sh
-pnpm create astro@latest -- --template minimal
+pnpm install
+pnpm dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+| Comando           | Acción                                              |
+| :---------------- | :-------------------------------------------------- |
+| `pnpm dev`        | Servidor de desarrollo en `localhost:4321`          |
+| `pnpm build`      | Genera el sitio en `dist/`                          |
+| `pnpm preview`    | Sirve en local el sitio generado                    |
+| `pnpm preview:cf` | Sirve `dist/` con Wrangler, como en Cloudflare      |
+| `pnpm check`      | Formatea, aplica el lint y ordena imports con Biome |
+| `pnpm run ci`     | Las mismas comprobaciones, sin modificar archivos   |
+| `pnpm cv:pdf`     | Regenera los PDF del CV en `public/cv/`             |
+| `pnpm run deploy` | Genera el sitio y lo despliega en Cloudflare        |
 
-## 🚀 Project Structure
+`SITE` y `BASE` permiten cambiar el dominio y la ruta base al generar el sitio. Por defecto son `https://aperezg.dev` y `/`.
 
-Inside of your Astro project, you'll see the following folders and files:
+## Contenido
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                | Action                                           |
-| :--------------------- | :----------------------------------------------- |
-| `pnpm install`         | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- **Textos, proyectos y experiencia:** `src/i18n/ui.ts`.
+- **CV:** `src/i18n/cv.ts`, que reutiliza los proyectos y la experiencia de `ui.ts`. Tras cambiar cualquiera de los dos, ejecuta `pnpm cv:pdf`. Necesita Chrome o Edge, o la ruta de un navegador en `CHROME_PATH`.
+- **Artículos:** `src/content/blog/{es,en}/`. Las traducciones de un mismo artículo comparten `translationKey`.
