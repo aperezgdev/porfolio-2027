@@ -69,6 +69,10 @@ const canonicalPath = pathsByLang[lang] ?? Astro.url.pathname;
         const prefersDark = matchMedia("(prefers-color-scheme: dark)").matches;
         document.documentElement.dataset.theme = savedTheme || (prefersDark ? "dark" : "light");
       })();
+
+      addEventListener("pagereveal", (event) => {
+        if (event.viewTransition) document.documentElement.dataset.viewTransition = "";
+      });
     </script>
   </head>
   <body>

@@ -4,7 +4,7 @@ import ReadingProgress from "../../../components/blog/ReadingProgress.astro";
 import TagList from "../../../components/ui/TagList.astro";
 import { type Lang, ui } from "../../../i18n/ui";
 import Base from "../../../layouts/Base.astro";
-import { type BlogPost, formatPostMeta } from "../../../lib/blog";
+import { type BlogPost, formatPostMeta, postTransitionNames } from "../../../lib/blog";
 import { personJsonLd, postOgImage } from "../../../lib/seo";
 import { withBase } from "../../../lib/url";
 
@@ -23,6 +23,7 @@ export const getStaticPaths = async () => {
 const lang = Astro.params.lang as Lang;
 const { post } = Astro.props;
 const texts = ui[lang];
+const transitionNames = postTransitionNames(post);
 const { Content } = await render(post);
 
 const translations = await getCollection(
@@ -66,8 +67,10 @@ const jsonLd = {
 >
   <ReadingProgress />
   <article class="container">
-    <p class="meta">{formatPostMeta(post, lang)}</p>
-    <h1>{post.data.title}</h1>
+    <p class="meta" style={{ viewTransitionName: transitionNames.meta }}>
+      {formatPostMeta(post, lang)}
+    </p>
+    <h1 style={{ viewTransitionName: transitionNames.title }}>{post.data.title}</h1>
     <TagList tags={post.data.tags} size="regular" />
     <div class="body">
       <Content />
@@ -80,6 +83,10 @@ const jsonLd = {
   article {
     padding: 4rem 0 3rem;
     max-width: 70ch;
+  }
+  .meta,
+  h1 {
+    width: fit-content;
   }
   .meta {
     font-family: var(--mono);

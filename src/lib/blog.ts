@@ -26,6 +26,11 @@ export const formatDate = (isoDate: string, lang: Lang) =>
 export const formatPostMeta = (post: BlogPost, lang: Lang) =>
   `${formatDate(post.data.publishedDate, lang)} · ${readingTimeInMinutes(post)} ${ui[lang].blog.readTime}`;
 
+export const postTransitionNames = ({ data }: BlogPost) => ({
+  title: `post-title-${data.translationKey}`,
+  meta: `post-meta-${data.translationKey}`,
+});
+
 export const getPostsNewestFirst = async (lang: Lang) => {
   const posts = await getCollection("blog", ({ data }) => data.language === lang);
   return posts.sort((a, b) => b.data.publishedDate.localeCompare(a.data.publishedDate));
