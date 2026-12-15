@@ -20,7 +20,7 @@ const otherLang: Lang = lang === "es" ? "en" : "es";
       <BrandMarkIcon />
       aperezgdev
     </a>
-    <nav aria-label="Main">
+    <nav aria-label={texts.nav.label}>
       <a href={withBase(`/${lang}/blog/`)}>{texts.nav.blog}</a>
     </nav>
     <div class="tools">
@@ -84,10 +84,5 @@ const otherLang: Lang = lang === "es" ? "en" : "es";
     color: var(--muted);
     text-decoration: none;
     padding: 0.25rem 0.4rem;
-  }
-  @media (max-width: 560px) {
-    nav {
-      display: none;
-    }
   }
 </style>

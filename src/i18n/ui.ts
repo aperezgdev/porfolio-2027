@@ -9,7 +9,7 @@ export const ui = {
       description:
         "Portfolio de Alex Pérez García, desarrollador backend con Java y Spring que explora Go y TypeScript. Proyectos, experiencia y blog sobre desarrollo de software.",
     },
-    nav: { blog: "Blog" },
+    nav: { label: "Principal", blog: "Blog" },
     theme: { toggle: "Cambiar tema" },
     hero: {
       hi: "Hola, soy",
@@ -46,7 +46,7 @@ export const ui = {
           text: "Mi sitio personal, donde comparto experiencia, proyectos y lo que voy aprendiendo.",
           tech: "Astro",
           href: "https://github.com/aperezgdev/porfolio-2027",
-          demo: "https://aperezgdev.github.io/porfolio-2027/",
+          demo: "https://aperezg.dev/",
           image: "/projects/porfolio-blog",
           imageAlt: "Captura de la página de inicio del portfolio",
           soon: false,
@@ -81,7 +81,6 @@ export const ui = {
       home: "Volver al inicio",
       blog: "Ir al blog",
     },
-    footer: "Hecho con Astro",
   },
   en: {
     seo: {
@@ -89,7 +88,7 @@ export const ui = {
       description:
         "Portfolio of Alex Pérez García, a backend developer working with Java and Spring and exploring Go and TypeScript. Projects, experience and a software development blog.",
     },
-    nav: { blog: "Blog" },
+    nav: { label: "Main", blog: "Blog" },
     theme: { toggle: "Toggle theme" },
     hero: {
       hi: "Hi, I'm",
@@ -126,7 +125,7 @@ export const ui = {
           text: "My personal site, where I share experience, projects and what I'm learning.",
           tech: "Astro",
           href: "https://github.com/aperezgdev/porfolio-2027",
-          demo: "https://aperezgdev.github.io/porfolio-2027/",
+          demo: "https://aperezg.dev/",
           image: "/projects/porfolio-blog",
           imageAlt: "Screenshot of the portfolio home page",
           soon: false,
