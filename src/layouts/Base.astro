@@ -13,7 +13,7 @@ interface Props {
   alternates?: Partial<Record<Lang, string>>;
   languageSwitchFallback?: string;
   type?: "website" | "article";
-  article?: { publishedTime: string; tags: readonly string[] };
+  article?: { publishedTime: string; modifiedTime?: string; tags: readonly string[] };
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   image?: OgImage;
   noindex?: boolean;

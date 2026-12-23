@@ -4,7 +4,7 @@ import ReadingProgress from "../../../components/blog/ReadingProgress.astro";
 import TagList from "../../../components/ui/TagList.astro";
 import { type Lang, ui } from "../../../i18n/ui";
 import Base from "../../../layouts/Base.astro";
-import { type BlogPost, formatPostMeta, postTransitionNames } from "../../../lib/blog";
+import { type BlogPost, formatDate, formatPostMeta, postTransitionNames } from "../../../lib/blog";
 import { personJsonLd, postOgImage } from "../../../lib/seo";
 import { withBase } from "../../../lib/url";
 
@@ -22,6 +22,7 @@ export const getStaticPaths = async () => {
 
 const lang = Astro.params.lang as Lang;
 const { post } = Astro.props;
+const { publishedDate, updatedDate } = post.data;
 const texts = ui[lang];
 const transitionNames = postTransitionNames(post);
 const { Content } = await render(post);
@@ -44,7 +45,8 @@ const jsonLd = {
   "@type": "BlogPosting",
   headline: post.data.title,
   description: post.data.description,
-  datePublished: post.data.publishedDate,
+  datePublished: publishedDate,
+  dateModified: updatedDate ?? publishedDate,
   inLanguage: lang,
   keywords: post.data.tags.join(", "),
   url: postUrl,
@@ -61,7 +63,7 @@ const jsonLd = {
   alternates={alternates}
   languageSwitchFallback={withBase(`/${otherLang}/blog/`)}
   type="article"
-  article={{ publishedTime: post.data.publishedDate, tags: post.data.tags }}
+  article={{ publishedTime: publishedDate, modifiedTime: updatedDate, tags: post.data.tags }}
   image={ogImage}
   jsonLd={jsonLd}
 >
@@ -70,6 +72,11 @@ const jsonLd = {
     <p class="meta" style={{ viewTransitionName: transitionNames.meta }}>
       {formatPostMeta(post, lang)}
     </p>
+    {updatedDate && (
+      <p class="meta">
+        {texts.blog.updated} <time datetime={updatedDate}>{formatDate(updatedDate, lang)}</time>
+      </p>
+    )}
     <h1 style={{ viewTransitionName: transitionNames.title }}>{post.data.title}</h1>
     <TagList tags={post.data.tags} size="regular" />
     <div class="body">

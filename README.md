@@ -30,4 +30,4 @@ pnpm dev
 
 - **Textos, proyectos y experiencia:** `src/i18n/ui.ts`.
 - **CV:** `src/i18n/cv.ts`, que reutiliza los proyectos y la experiencia de `ui.ts`. Tras cambiar cualquiera de los dos, ejecuta `pnpm cv:pdf`. Necesita Chrome o Edge, o la ruta de un navegador en `CHROME_PATH`.
-- **Artículos:** `src/content/blog/{es,en}/`. Las traducciones de un mismo artículo comparten `translationKey`.
+- **Artículos:** `src/content/blog/{es,en}/`. Las traducciones de un mismo artículo comparten `translationKey`. Al revisar un artículo, añade `updatedDate: "AAAA-MM-DD"` al frontmatter para mostrar la fecha de última actualización.
