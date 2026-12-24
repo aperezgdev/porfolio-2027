@@ -21,10 +21,10 @@ const texts = ui.es;
       canonicalPath={spanishPath}
       alternatePaths={{ es: spanishPath, en: englishPath }}
     />
-    <noscript><meta http-equiv="refresh" content={`0; url=${spanishPath}`}></noscript>
+    <noscript><meta http-equiv="refresh" content={`0; url=${englishPath}`}></noscript>
     <script is:inline define:vars={{ spanishPath, englishPath }}>
       location.replace(
-        navigator.language.toLowerCase().startsWith("en") ? englishPath : spanishPath,
+        navigator.language.toLowerCase().startsWith("es") ? spanishPath : englishPath,
       );
     </script>
   </head>

@@ -44,7 +44,7 @@ const imageUrl = toAbsoluteUrl(withBase(image.path));
 const alternateLocales = languageCodes
   .filter((code) => code !== lang && alternatePaths[code])
   .map((code) => OG_LOCALES[code]);
-const xDefaultPath = alternatePaths.es ?? canonicalPath;
+const xDefaultPath = alternatePaths.en ?? canonicalPath;
 ---
 
 <meta name="description" content={description}>
