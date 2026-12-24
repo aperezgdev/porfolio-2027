@@ -6,6 +6,7 @@ title: "What I want to do in 2027"
 language: "en"
 description: "How I'll train in 2027, why I'm betting on fundamentals, and how I plan to bring AI into the way I work."
 publishedDate: "2026-12-11"
+updatedDate: "2026-12-24"
 tags: ["Learning", "AI", "System Design", "Hard Skills"]
 ---
 
@@ -15,9 +16,9 @@ In 2026 I tried to learn many things and ended up not going deep on any of them.
 
 ## What I'm going to learn and why
 
-Code is increasingly a detail, and what matters is what surrounds it: architecture, system design, scalability, the ability to build faster without losing quality and, of course, the product and the user experience. That's why I want to learn to design systems, how to build a system ready to scale, and how to build sustainably and quickly with AI.
+Code is increasingly a detail: with artificial intelligence, we spend less and less time typing it out; some people don't even review the code their agents generate. What matters is what surrounds it: architecture, system design, the ability to iterate faster and, of course, the product and the user experience.
 
-To that end, I've decided that in 2027 I'll mainly learn:
+That's why I've decided that in 2027 I'll mainly learn:
 
 - Software architecture and system design: to be able to make architecture and system design decisions, and not just write code.
 - Different ways of working with AI: to be able to integrate AI into my work and be more productive.
