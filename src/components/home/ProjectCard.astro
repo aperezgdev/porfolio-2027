@@ -4,7 +4,6 @@ import type { Project } from "../../i18n/ui";
 import GithubIcon from "../icons/GithubIcon.astro";
 import ArrowLink from "../ui/ArrowLink.astro";
 import Button from "../ui/Button.astro";
-import TagList from "../ui/TagList.astro";
 import ThemedImage from "../ui/ThemedImage.astro";
 
 interface Props {
@@ -52,10 +51,10 @@ const hasDemo = Boolean(project.demo);
           <ArrowLink href={project.demo || project.href}>{project.name}</ArrowLink>
         )}
       </h3>
+      {isComingSoon && <span class="status">{comingSoonLabel}</span>}
       <span>{project.tech}</span>
     </div>
     <p>{project.text}</p>
-    {isComingSoon && <TagList tags={[comingSoonLabel]} />}
     {hasDemo && (
       <div class="actions">
         <Button href={project.href}>
@@ -149,6 +148,9 @@ const hasDemo = Boolean(project.demo);
     margin-top: 0.9rem;
     position: relative;
     z-index: 1;
+  }
+  .status {
+    margin-right: auto;
   }
   .is-linked {
     cursor: pointer;
