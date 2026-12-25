@@ -22,7 +22,7 @@ const posts = await getPostsNewestFirst(lang);
     {posts.length === 0 ? (
       <p class="empty">{texts.blog.empty}</p>
     ) : (
-      <PostList posts={posts} lang={lang} variant="full" />
+      <PostList posts={posts} variant="full" />
     )}
     <a class="back" href={withBase(`/${lang}/`)}>← {texts.blog.back}</a>
   </section>

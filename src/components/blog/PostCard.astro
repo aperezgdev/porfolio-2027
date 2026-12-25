@@ -1,24 +1,22 @@
 ---
-import type { Lang } from "../../i18n/ui";
 import { type BlogPost, formatPostMeta, postTransitionNames } from "../../lib/blog";
 import ArrowLink from "../ui/ArrowLink.astro";
 import TagList from "../ui/TagList.astro";
 
 interface Props {
   post: BlogPost;
-  lang: Lang;
-  variant?: "preview" | "full";
+  variant: "preview" | "full";
 }
 
-const { post, lang, variant = "preview" } = Astro.props;
+const { post, variant } = Astro.props;
 const transitionNames = postTransitionNames(post);
 ---
 
 <li class:list={["post-card", `post-card-${variant}`]}>
   <span class="meta" style={{ viewTransitionName: transitionNames.meta }}
-    >{formatPostMeta(post, lang)}</span
+    >{formatPostMeta(post)}</span
   >
-  <ArrowLink href={`/${lang}/blog/${post.data.id}/`}>
+  <ArrowLink href={`/${post.data.language}/blog/${post.data.id}/`}>
     <span class="title" style={{ viewTransitionName: transitionNames.title }}
       >{post.data.title}</span
     >
@@ -69,7 +67,6 @@ const transitionNames = postTransitionNames(post);
   }
   .meta {
     justify-self: start;
-    font-family: var(--mono);
     font-size: 0.8rem;
     color: var(--muted);
   }

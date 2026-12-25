@@ -16,10 +16,9 @@ interface Props {
   title: string;
   description: string;
   canonicalPath: string;
-  alternatePaths?: Partial<Record<Lang, string>>;
-  type?: "website" | "article";
+  alternatePaths: Partial<Record<Lang, string>>;
   article?: { publishedTime: string; modifiedTime?: string; tags: readonly string[] };
-  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  jsonLd?: Record<string, unknown>;
   image?: OgImage;
   noindex?: boolean;
 }
@@ -29,12 +28,11 @@ const {
   title,
   description,
   canonicalPath,
-  alternatePaths = {},
-  type = "website",
+  alternatePaths,
   article,
   jsonLd,
   image = DEFAULT_OG_IMAGE,
-  noindex = false,
+  noindex,
 } = Astro.props;
 
 const toAbsoluteUrl = (path: string) => new URL(path, Astro.site).href;
@@ -75,7 +73,7 @@ const xDefaultPath = alternatePaths.en ?? canonicalPath;
   </>
 )}
 
-<meta property="og:type" content={type}>
+<meta property="og:type" content={article ? "article" : "website"}>
 <meta property="og:site_name" content={SITE_NAME}>
 <meta property="og:title" content={title}>
 <meta property="og:description" content={description}>
@@ -99,9 +97,6 @@ const xDefaultPath = alternatePaths.en ?? canonicalPath;
 )}
 
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content={title}>
-<meta name="twitter:description" content={description}>
-<meta name="twitter:image" content={imageUrl}>
 <meta name="twitter:image:alt" content={image.alt}>
 
 {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}

@@ -16,7 +16,7 @@ const newTabAttributes = isExternal ? { target: "_blank", rel: "noopener" } : {}
 <a class:list={["arrow-link", className]} href={resolvedHref} {...newTabAttributes}>
   <slot name="icon" />
   <span><slot /></span>
-  <ArrowUpRightIcon class="arrow-link-arrow" />
+  <ArrowUpRightIcon />
 </a>
 
 <style>

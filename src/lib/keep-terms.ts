@@ -10,12 +10,10 @@ const escapeRegExp = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&
 const unbreakable = (html: string) => `<span class="term">${html}</span>`;
 
 export const createTermKeeper = (terms: string[]) => {
-  const multiWordTerms = [...new Set(terms.filter((term) => term.includes(" ")))].sort(
-    (a, b) => b.length - a.length,
-  );
-  const pattern = multiWordTerms.length
-    ? new RegExp(`(${multiWordTerms.map(escapeRegExp).join("|")})`, "giu")
-    : undefined;
+  const multiWordTerms = terms
+    .filter((term) => term.includes(" "))
+    .sort((a, b) => b.length - a.length);
+  const pattern = new RegExp(`(${multiWordTerms.map(escapeRegExp).join("|")})`, "giu");
 
   const renderParts = (parts: string[]) =>
     parts
@@ -23,7 +21,7 @@ export const createTermKeeper = (terms: string[]) => {
       .join("");
 
   return (text: string, trailingHtml = "") => {
-    const parts = pattern ? text.split(pattern) : [text];
+    const parts = text.split(pattern);
     if (!trailingHtml) return renderParts(parts);
 
     const lastPart = parts.at(-1) ?? "";

@@ -29,18 +29,13 @@ const element = (
   props: Record<string, unknown> = {},
 ): Node => ({ type, props: { ...props, style, children } });
 
-let fontsPromise: Promise<{ name: string; data: Buffer; weight: 400 | 700 }[]> | undefined;
-
-const loadFonts = () => {
-  fontsPromise ??= Promise.all(
-    ([400, 700] as const).map(async (weight) => ({
-      name: FONT_NAME,
-      weight,
-      data: await readFile(join(FONT_DIR, `jetbrains-mono-latin-${weight}-normal.woff`)),
-    })),
-  );
-  return fontsPromise;
-};
+const fonts = Promise.all(
+  ([400, 700] as const).map(async (weight) => ({
+    name: FONT_NAME,
+    weight,
+    data: await readFile(join(FONT_DIR, `jetbrains-mono-latin-${weight}-normal.woff`)),
+  })),
+);
 
 const titleFontSize = (title: string) => {
   if (title.length <= 24) return 80;
@@ -60,7 +55,6 @@ export const renderOgImage = async ({
     {
       width: OG_IMAGE_SIZE.width - PADDING.x * 2,
       height: OG_IMAGE_SIZE.height - PADDING.top - PADDING.bottom,
-      boxSizing: "content-box",
       display: "flex",
       flexDirection: "column",
       justifyContent: "space-between",
@@ -112,10 +106,8 @@ export const renderOgImage = async ({
 
   const svg = await satori(tree as unknown as Parameters<typeof satori>[0], {
     ...OG_IMAGE_SIZE,
-    fonts: await loadFonts(),
+    fonts: await fonts,
   });
-  return sharp(Buffer.from(svg)).png({ compressionLevel: 9 }).toBuffer();
+  const png = await sharp(Buffer.from(svg)).png({ compressionLevel: 9 }).toBuffer();
+  return new Response(new Uint8Array(png), { headers: { "Content-Type": "image/png" } });
 };
-
-export const pngResponse = (png: Buffer) =>
-  new Response(new Uint8Array(png), { headers: { "Content-Type": "image/png" } });

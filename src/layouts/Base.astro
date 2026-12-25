@@ -1,36 +1,21 @@
 ---
+import type { ComponentProps } from "astro/types";
 import "../styles/global.css";
 import Footer from "../components/layout/Footer.astro";
 import Header from "../components/layout/Header.astro";
 import Seo from "../components/layout/Seo.astro";
 import { type Lang, languageCodes, ui } from "../i18n/ui";
-import type { OgImage } from "../lib/seo";
 
-interface Props {
-  lang: Lang;
+type SeoProps = ComponentProps<typeof Seo>;
+
+interface Props extends Pick<SeoProps, "lang" | "article" | "jsonLd" | "image" | "noindex"> {
   title?: string;
   description?: string;
   alternates?: Partial<Record<Lang, string>>;
   languageSwitchFallback?: string;
-  type?: "website" | "article";
-  article?: { publishedTime: string; modifiedTime?: string; tags: readonly string[] };
-  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
-  image?: OgImage;
-  noindex?: boolean;
 }
 
-const {
-  lang,
-  title,
-  description,
-  alternates,
-  languageSwitchFallback,
-  type,
-  article,
-  jsonLd,
-  image,
-  noindex,
-} = Astro.props;
+const { lang, title, description, alternates, languageSwitchFallback, ...seoProps } = Astro.props;
 const texts = ui[lang];
 
 const currentPathInLang = (targetLang: Lang) =>
@@ -57,11 +42,7 @@ const canonicalPath = pathsByLang[lang] ?? Astro.url.pathname;
       description={description ?? texts.seo.description}
       canonicalPath={canonicalPath}
       alternatePaths={pathsByLang}
-      type={type}
-      article={article}
-      jsonLd={jsonLd}
-      image={image}
-      noindex={noindex}
+      {...seoProps}
     />
     <script is:inline>
       (() => {

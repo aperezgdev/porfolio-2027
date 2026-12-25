@@ -41,8 +41,6 @@ const otherLang: Lang = lang === "es" ? "en" : "es";
 <style>
   header {
     view-transition-name: site-header;
-    background: color-mix(in srgb, var(--bg) 85%, transparent);
-    backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--line);
   }
   .bar {
@@ -52,7 +50,6 @@ const otherLang: Lang = lang === "es" ? "en" : "es";
     height: 3.5rem;
   }
   .brand {
-    font-family: var(--mono);
     font-size: 0.9rem;
     font-weight: 600;
     text-decoration: none;
@@ -63,7 +60,6 @@ const otherLang: Lang = lang === "es" ? "en" : "es";
   }
   nav {
     display: flex;
-    gap: 1.25rem;
     font-size: 0.9rem;
   }
   nav a {
@@ -79,7 +75,6 @@ const otherLang: Lang = lang === "es" ? "en" : "es";
     gap: 0.5rem;
   }
   .language-switch {
-    font-family: var(--mono);
     font-size: 0.8rem;
     color: var(--muted);
     text-decoration: none;

@@ -60,7 +60,7 @@ const contactLinks = [siteUrl, ...AUTHOR_PROFILES].map((href) => ({
       </section>
 
       <div class="columns">
-        <div class="main">
+        <div>
           <section class="block">
             <h2>{labels.experience}</h2>
             <ul class="entries">
@@ -74,15 +74,11 @@ const contactLinks = [siteUrl, ...AUTHOR_PROFILES].map((href) => ({
                       </strong>
                       <span class="muted">{after(entry.period)}</span>
                     </p>
-                    {highlights ? (
-                      <ul class="highlights">
-                        {highlights.map((highlight) => (
-                          <li set:html={keepTerms(highlight)} />
-                        ))}
-                      </ul>
-                    ) : (
-                      <p>{entry.text}</p>
-                    )}
+                    <ul class="highlights">
+                      {highlights.map((highlight) => (
+                        <li set:html={keepTerms(highlight)} />
+                      ))}
+                    </ul>
                   </li>
                 );
               })}
@@ -113,26 +109,24 @@ const contactLinks = [siteUrl, ...AUTHOR_PROFILES].map((href) => ({
             </ul>
           </section>
 
-          {content.education.length > 0 && (
-            <section class="block">
-              <h2>{labels.education}</h2>
-              <ul class="entries">
-                {content.education.map(({ title, center, period, detail }) => (
-                  <li>
-                    <p>
-                      <strong>{title}</strong>
-                      <span class="muted">{after(period)}</span>
-                    </p>
-                    <p>{center}</p>
-                    {detail && <p class="muted" set:html={keepTerms(detail)} />}
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
+          <section class="block">
+            <h2>{labels.education}</h2>
+            <ul class="entries">
+              {content.education.map(({ title, center, period, detail }) => (
+                <li>
+                  <p>
+                    <strong>{title}</strong>
+                    <span class="muted">{after(period)}</span>
+                  </p>
+                  <p>{center}</p>
+                  {detail && <p class="muted" set:html={keepTerms(detail)} />}
+                </li>
+              ))}
+            </ul>
+          </section>
         </div>
 
-        <aside class="side">
+        <aside>
           <section class="block">
             <h2>{labels.skills}</h2>
             <dl class="skills">
@@ -152,36 +146,32 @@ const contactLinks = [siteUrl, ...AUTHOR_PROFILES].map((href) => ({
             </ul>
           </section>
 
-          {content.languages.length > 0 && (
-            <section class="block">
-              <h2>{labels.languages}</h2>
-              <ul class="plain">
-                {content.languages.map(({ name, level }) => (
-                  <li>
-                    {name} <span class="muted">· {level}</span>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
+          <section class="block">
+            <h2>{labels.languages}</h2>
+            <ul class="plain">
+              {content.languages.map(({ name, level }) => (
+                <li>
+                  {name} <span class="muted">· {level}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
         </aside>
       </div>
 
-      {content.certifications.length > 0 && (
-        <section class="block">
-          <h2>{labels.certifications}</h2>
-          <ul class="plain">
-            {content.certifications.map(({ title, issuer, date }) => (
-              <li
-                set:html={keepTerms(
-                  title,
-                  `<span class="muted">${escapeHtml(after(`${issuer} · ${date}`))}</span>`,
-                )}
-              />
-            ))}
-          </ul>
-        </section>
-      )}
+      <section class="block">
+        <h2>{labels.certifications}</h2>
+        <ul class="plain">
+          {content.certifications.map(({ title, issuer, date }) => (
+            <li
+              set:html={keepTerms(
+                title,
+                `<span class="muted">${escapeHtml(after(`${issuer} · ${date}`))}</span>`,
+              )}
+            />
+          ))}
+        </ul>
+      </section>
     </article>
   </body>
 </html>
@@ -191,23 +181,16 @@ const contactLinks = [siteUrl, ...AUTHOR_PROFILES].map((href) => ({
     size: A4;
     margin: 0;
   }
-  :global(*),
-  :global(*::before),
-  :global(*::after) {
-    box-sizing: border-box;
-  }
   :global(html) {
     --fg: #1c1917;
     --muted: #5f5a56;
     --line: #d6d3d1;
-    color-scheme: light;
   }
   :global(body) {
     font-variant-ligatures: none;
     margin: 0;
     background: #ffffff;
     color: var(--fg);
-    -webkit-font-smoothing: antialiased;
   }
   :global(h1),
   :global(h2),
@@ -227,7 +210,6 @@ const contactLinks = [siteUrl, ...AUTHOR_PROFILES].map((href) => ({
   .cv-header {
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
     gap: 1.5rem;
     padding-bottom: 1.25rem;
     border-bottom: 1px solid var(--line);

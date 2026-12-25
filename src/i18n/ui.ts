@@ -38,7 +38,6 @@ export const ui = {
     projects: {
       title: "Proyectos",
       code: "Código",
-      demo: "Ver web",
       soon: "Próximamente",
       items: [
         {
@@ -118,7 +117,6 @@ export const ui = {
     projects: {
       title: "Projects",
       code: "Code",
-      demo: "Visit site",
       soon: "Coming soon",
       items: [
         {

@@ -26,7 +26,6 @@ interface Language {
 interface CvContent {
   labels: {
     title: string;
-    description: string;
     profile: string;
     experience: string;
     projects: string;
@@ -58,8 +57,6 @@ export const cv: Record<Lang, CvContent> = {
   es: {
     labels: {
       title: "Currículum",
-      description:
-        "Currículum de Alex Pérez García, desarrollador backend con Java y Spring Boot: experiencia, proyectos, habilidades y formación.",
       profile: "Perfil",
       experience: "Experiencia",
       projects: "Proyectos",
@@ -103,9 +100,7 @@ export const cv: Record<Lang, CvContent> = {
       "arquitectura de software",
       "diseño de sistemas",
       "riesgo de crédito",
-      "testing unitario",
       "pruebas de aceptación",
-      "code reviews",
     ],
     learning: [
       "Go",
@@ -138,8 +133,6 @@ export const cv: Record<Lang, CvContent> = {
   en: {
     labels: {
       title: "Résumé",
-      description:
-        "Résumé of Alex Pérez García, backend developer with Java and Spring Boot: experience, projects, skills and education.",
       profile: "Profile",
       experience: "Experience",
       projects: "Projects",
@@ -179,14 +172,7 @@ export const cv: Record<Lang, CvContent> = {
         items: ["Git", "Code reviews", "CI/CD", "Maven", "Jenkins", "GitHub Actions", "SonarQube"],
       },
     ],
-    keepTogether: [
-      "software architecture",
-      "system design",
-      "credit risk",
-      "unit testing",
-      "acceptance testing",
-      "code reviews",
-    ],
+    keepTogether: ["software architecture", "system design", "credit risk", "acceptance testing"],
     learning: [
       "Go",
       "TypeScript",
