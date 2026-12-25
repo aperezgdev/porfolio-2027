@@ -8,26 +8,24 @@ import { SITE_NAME } from "../lib/seo";
 import { withBase } from "../lib/url";
 
 const basePath = withBase("/");
-const pageTitles = Object.fromEntries(
-  languageCodes.map((code) => [code, `${ui[code].notFound.title} · ${SITE_NAME}`]),
-);
+const englishTitle = `${ui.en.notFound.title} · ${SITE_NAME}`;
 ---
 
 <Base
   lang="es"
-  title={pageTitles.es}
+  title={`${ui.es.notFound.title} · ${SITE_NAME}`}
   description={ui.es.notFound.text}
   alternates={{}}
   languageSwitchFallback={withBase("/en/")}
   noindex
 >
   <section class="not-found container">
-    <p class="eyebrow">// error 404</p>
+    <p class="hero-greeting">// error 404</p>
     <TypedName name="404" />
     {languageCodes.map((code) => (
-      <div class="message" data-lang={code} lang={code} hidden={code !== "es"}>
-        <p class="title">{ui[code].notFound.title}</p>
-        <p class="text">{ui[code].notFound.text}</p>
+      <div class="message" lang={code} hidden={code !== "es"}>
+        <p class="hero-role">{ui[code].notFound.title}</p>
+        <p class="hero-bio">{ui[code].notFound.text}</p>
         <LinkRow>
           <ArrowLink href={`/${code}/`}>{ui[code].notFound.home}</ArrowLink>
           <ArrowLink href={`/${code}/blog/`}>{ui[code].notFound.blog}</ArrowLink>
@@ -35,24 +33,22 @@ const pageTitles = Object.fromEntries(
       </div>
     ))}
   </section>
-  <script is:inline define:vars={{ basePath, pageTitles }}>
+  <script is:inline define:vars={{ basePath, englishTitle }}>
     (() => {
       const path = location.pathname;
       const browserPrefersEnglish = navigator.language.toLowerCase().startsWith("en");
-      const lang = path.startsWith(`${basePath}en/`)
-        ? "en"
-        : path.startsWith(`${basePath}es/`) || !browserPrefersEnglish
-          ? "es"
-          : "en";
-      if (lang === "es") return;
+      const isEnglish =
+        path.startsWith(`${basePath}en/`) ||
+        (!path.startsWith(`${basePath}es/`) && browserPrefersEnglish);
+      if (!isEnglish) return;
 
-      document.documentElement.lang = lang;
-      document.title = pageTitles[lang];
-      for (const message of document.querySelectorAll(".message[data-lang]")) {
-        message.hidden = message.dataset.lang !== lang;
+      document.documentElement.lang = "en";
+      document.title = englishTitle;
+      for (const message of document.querySelectorAll(".message")) {
+        message.hidden = message.lang !== "en";
       }
       for (const link of document.querySelectorAll(`header a[href^="${basePath}es/"]`)) {
-        link.href = link.getAttribute("href").replace(`${basePath}es/`, `${basePath}${lang}/`);
+        link.href = link.getAttribute("href").replace(`${basePath}es/`, `${basePath}en/`);
       }
       const languageSwitch = document.querySelector(".language-switch");
       if (languageSwitch) {
@@ -71,27 +67,12 @@ const pageTitles = Object.fromEntries(
     padding: 4rem 0 5rem;
     min-height: calc(100vh - 3.5rem - 7rem);
   }
-  .eyebrow {
-    font-family: var(--mono);
-    font-size: 0.9rem;
-    color: var(--muted);
-    margin-bottom: 0.5rem;
-  }
-  .title {
-    margin-top: 0.75rem;
-    font-size: 1.15rem;
-    color: var(--muted);
-  }
-  .text {
-    margin-top: 1.5rem;
-    max-width: 34rem;
-  }
   @media (prefers-reduced-motion: no-preference) {
-    .eyebrow,
+    .hero-greeting,
     .message {
       animation: enter 0.4s ease-out backwards;
     }
-    .eyebrow {
+    .hero-greeting {
       animation-delay: 50ms;
     }
     .message {

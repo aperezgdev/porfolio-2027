@@ -23,8 +23,8 @@ export const formatDate = (isoDate: string, lang: Lang) =>
     year: "numeric",
   });
 
-export const formatPostMeta = (post: BlogPost, lang: Lang) =>
-  `${formatDate(post.data.publishedDate, lang)} · ${readingTimeInMinutes(post)} ${ui[lang].blog.readTime}`;
+export const formatPostMeta = (post: BlogPost) =>
+  `${formatDate(post.data.publishedDate, post.data.language)} · ${readingTimeInMinutes(post)} ${ui[post.data.language].blog.readTime}`;
 
 export const postTransitionNames = ({ data }: BlogPost) => ({
   title: `post-title-${data.translationKey}`,

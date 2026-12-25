@@ -20,13 +20,11 @@ const images = import.meta.glob<{ default: ImageMetadata }>("../../assets/projec
 const { project, codeLabel, comingSoonLabel, priority = false } = Astro.props;
 const imageFor = (theme: "light" | "dark") =>
   images[`../../assets${project.image}-${theme}.webp`]?.default;
-const lightImage = project.image ? imageFor("light") : undefined;
-const darkImage = project.image ? imageFor("dark") : undefined;
-const isComingSoon = project.soon;
-const hasDemo = Boolean(project.demo);
+const lightImage = imageFor("light");
+const darkImage = imageFor("dark");
 ---
 
-<li class:list={["project-card", { "is-linked": !isComingSoon }]}>
+<li class:list={["project-card", { "is-linked": !project.soon }]}>
   <div class="screenshot-frame">
     {lightImage && darkImage ? (
       <ThemedImage
@@ -45,17 +43,17 @@ const hasDemo = Boolean(project.demo);
   <div class="info">
     <div class="title-row">
       <h3>
-        {isComingSoon ? (
+        {project.soon ? (
           project.name
         ) : (
           <ArrowLink href={project.demo || project.href}>{project.name}</ArrowLink>
         )}
       </h3>
-      {isComingSoon && <span class="status">{comingSoonLabel}</span>}
+      {project.soon && <span class="status">{comingSoonLabel}</span>}
       <span>{project.tech}</span>
     </div>
     <p>{project.text}</p>
-    {hasDemo && (
+    {project.demo && (
       <div class="actions">
         <Button href={project.href}>
           <GithubIcon slot="icon" />
@@ -113,7 +111,6 @@ const hasDemo = Boolean(project.demo);
     height: 100%;
     padding: 0.75rem;
     text-align: center;
-    font-family: var(--mono);
     font-size: 0.8rem;
     color: var(--muted);
     background-image:
@@ -136,15 +133,12 @@ const hasDemo = Boolean(project.demo);
     font-weight: 600;
   }
   .title-row span {
-    font-family: var(--mono);
     font-size: 0.8rem;
     color: var(--muted);
     white-space: nowrap;
   }
   .actions {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
     margin-top: 0.9rem;
     position: relative;
     z-index: 1;
@@ -152,12 +146,8 @@ const hasDemo = Boolean(project.demo);
   .status {
     margin-right: auto;
   }
-  .is-linked {
-    cursor: pointer;
-  }
   .is-linked:hover:not(:has(:global(.button):hover)),
   .is-linked:focus-within:not(:has(:global(.button):focus-visible)) {
-    transform: translateY(-4px);
     border-color: var(--fg);
     h3 :global(a) {
       text-decoration-color: var(--fg);
@@ -167,17 +157,11 @@ const hasDemo = Boolean(project.demo);
       opacity: 1;
       transform: translate(2px, -2px);
     }
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .is-linked:hover:not(:has(:global(.button):hover)) :global(.project-screenshot),
-    .is-linked:focus-within:not(:has(:global(.button):focus-visible)) :global(.project-screenshot) {
-      transform: scale(1.06);
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .is-linked:hover:not(:has(:global(.button):hover)),
-    .is-linked:focus-within:not(:has(:global(.button):focus-visible)) {
-      transform: none;
+    @media (prefers-reduced-motion: no-preference) {
+      transform: translateY(-4px);
+      :global(.project-screenshot) {
+        transform: scale(1.06);
+      }
     }
   }
   @media (max-width: 640px) {

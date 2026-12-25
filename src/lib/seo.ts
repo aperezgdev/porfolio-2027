@@ -20,11 +20,6 @@ export const DEFAULT_OG_IMAGE: OgImage = {
   alt: "Alex Pérez García · Backend Developer",
 };
 
-export const postOgImage = (lang: Lang, slug: string, title: string): OgImage => ({
-  path: `/og/${lang}/${slug}.png`,
-  alt: title,
-});
-
 export const OG_LOCALES: Record<Lang, string> = { es: "es_ES", en: "en_GB" };
 
 export const THEME_COLORS = { light: "#fafaf9", dark: "#0c0a09" };

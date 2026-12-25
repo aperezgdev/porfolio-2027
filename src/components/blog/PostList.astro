@@ -1,33 +1,30 @@
 ---
-import type { Lang } from "../../i18n/ui";
 import type { BlogPost } from "../../lib/blog";
 import PostCard from "./PostCard.astro";
 
 interface Props {
   posts: BlogPost[];
-  lang: Lang;
   variant?: "preview" | "full";
 }
 
-const { posts, lang, variant = "preview" } = Astro.props;
+const { posts, variant = "preview" } = Astro.props;
 ---
 
 <ul class:list={["post-list", `post-list-${variant}`]}>
-  {posts.map((post) => <PostCard post={post} lang={lang} variant={variant} />)}
+  {posts.map((post) => <PostCard post={post} variant={variant} />)}
 </ul>
 
 <style>
   .post-list {
     list-style: none;
+    margin: 0;
     padding: 0;
     display: grid;
   }
   .post-list-preview {
-    margin: 0 0 1rem;
     gap: 1.25rem;
   }
   .post-list-full {
-    margin: 0;
     gap: 1rem;
     width: 100%;
   }

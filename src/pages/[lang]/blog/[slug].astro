@@ -5,7 +5,7 @@ import TagList from "../../../components/ui/TagList.astro";
 import { type Lang, ui } from "../../../i18n/ui";
 import Base from "../../../layouts/Base.astro";
 import { type BlogPost, formatDate, formatPostMeta, postTransitionNames } from "../../../lib/blog";
-import { personJsonLd, postOgImage } from "../../../lib/seo";
+import { personJsonLd } from "../../../lib/seo";
 import { withBase } from "../../../lib/url";
 
 interface Props {
@@ -36,7 +36,7 @@ const alternates = Object.fromEntries(
 ) as Partial<Record<Lang, string>>;
 const otherLang: Lang = lang === "es" ? "en" : "es";
 
-const ogImage = postOgImage(lang, post.data.id, post.data.title);
+const ogImage = { path: `/og/${lang}/${post.data.id}.png`, alt: post.data.title };
 const toAbsoluteUrl = (path: string) => new URL(withBase(path), Astro.site).href;
 const homeUrl = toAbsoluteUrl(`/${lang}/`);
 const postUrl = toAbsoluteUrl(`/${lang}/blog/${post.data.id}/`);
@@ -62,7 +62,6 @@ const jsonLd = {
   description={post.data.description}
   alternates={alternates}
   languageSwitchFallback={withBase(`/${otherLang}/blog/`)}
-  type="article"
   article={{ publishedTime: publishedDate, modifiedTime: updatedDate, tags: post.data.tags }}
   image={ogImage}
   jsonLd={jsonLd}
@@ -70,7 +69,7 @@ const jsonLd = {
   <ReadingProgress />
   <article class="container">
     <p class="meta" style={{ viewTransitionName: transitionNames.meta }}>
-      {formatPostMeta(post, lang)}
+      {formatPostMeta(post)}
     </p>
     {updatedDate && (
       <p class="meta">
@@ -96,7 +95,6 @@ const jsonLd = {
     width: fit-content;
   }
   .meta {
-    font-family: var(--mono);
     font-size: 0.85rem;
     color: var(--muted);
     margin-bottom: 0.5rem;

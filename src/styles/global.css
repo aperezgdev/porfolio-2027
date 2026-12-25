@@ -4,8 +4,6 @@
   --muted: #5f5a56;
   --line: #d6d3d1;
   --surface: #f0efed;
-  --accent: #1c1917;
-  --font: var(--mono);
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   color-scheme: light;
 }
@@ -15,7 +13,6 @@
   --muted: #a8a29e;
   --line: #3a3633;
   --surface: #151211;
-  --accent: #f5f5f4;
   color-scheme: dark;
 }
 
@@ -25,15 +22,13 @@
   box-sizing: border-box;
 }
 html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
   scrollbar-gutter: stable;
 }
 body {
   margin: 0;
   background: var(--bg);
   color: var(--fg);
-  font-family: var(--font);
+  font-family: var(--mono);
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   transition:
@@ -49,11 +44,10 @@ a {
     text-decoration-color 0.15s;
 }
 a:hover {
-  color: var(--accent);
-  text-decoration-color: var(--accent);
+  text-decoration-color: var(--fg);
 }
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--fg);
   outline-offset: 3px;
 }
 h1,
@@ -66,10 +60,21 @@ p {
   width: min(100% - 3rem, 56rem);
   margin-inline: auto;
 }
+.hero-greeting {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+}
+.hero-role {
+  margin-top: 0.75rem;
+  font-size: 1.15rem;
+  color: var(--muted);
+}
+.hero-bio {
+  margin-top: 1.5rem;
+  max-width: 34rem;
+}
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
   * {
     transition: none !important;
   }
@@ -112,9 +117,6 @@ p {
     footer {
       animation: enter 0.4s ease-out backwards;
     }
-    header {
-      animation-delay: 0ms;
-    }
     .hero-greeting {
       animation-delay: 50ms !important;
     }
@@ -125,7 +127,7 @@ p {
       animation-delay: 500ms !important;
     }
     .hero .link-row {
-      animation-delay: 550ms !important;
+      animation-delay: 550ms;
     }
     #projects h2 {
       animation-delay: 600ms;

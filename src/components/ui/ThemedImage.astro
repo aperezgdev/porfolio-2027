@@ -6,20 +6,13 @@ interface Props {
   lightSrc: ImageMetadata;
   darkSrc: ImageMetadata;
   alt: string;
-  sizes?: string;
   priority?: boolean;
   class?: string;
 }
 
-const {
-  lightSrc,
-  darkSrc,
-  alt,
-  sizes = "(min-width: 768px) 480px, 100vw",
-  priority = false,
-  class: className,
-} = Astro.props;
+const { lightSrc, darkSrc, alt, priority, class: className } = Astro.props;
 const widths = [480, 800];
+const sizes = "(min-width: 768px) 480px, 100vw";
 ---
 
 <Image
@@ -28,9 +21,7 @@ const widths = [480, 800];
   alt={alt}
   widths={widths}
   sizes={sizes}
-  loading={priority ? "eager" : "lazy"}
-  fetchpriority={priority ? "high" : undefined}
-  decoding={priority ? "sync" : "async"}
+  priority={priority}
 />
 <Image
   class:list={["themed-image-dark", className]}
@@ -38,8 +29,6 @@ const widths = [480, 800];
   alt={alt}
   widths={widths}
   sizes={sizes}
-  loading="lazy"
-  decoding="async"
 />
 
 <style>
@@ -49,10 +38,10 @@ const widths = [480, 800];
   .themed-image-dark {
     display: none;
   }
-  :global(:root[data-theme="dark"]) .themed-image-light {
+  :root[data-theme="dark"] .themed-image-light {
     display: none;
   }
-  :global(:root[data-theme="dark"]) .themed-image-dark {
+  :root[data-theme="dark"] .themed-image-dark {
     display: block;
   }
 </style>

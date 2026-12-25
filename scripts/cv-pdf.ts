@@ -41,7 +41,6 @@ const countPages = (pdf: Buffer) => pdf.toString("latin1").match(/\/Type\s*\/Pag
 
 const siteUrl = new URL(astroConfig.base ?? "/", astroConfig.site).href;
 const viteConfig = await getViteConfig({
-  appType: "custom",
   logLevel: "warn",
   server: { middlewareMode: true, hmr: false },
 })({ command: "serve", mode: "development" });

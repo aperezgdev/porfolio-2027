@@ -3,17 +3,16 @@ import { CONTACT_EMAIL } from "../../lib/contact";
 
 interface Props {
   label: string;
-  class?: string;
 }
 
-const { label, class: className } = Astro.props;
+const { label } = Astro.props;
 const reverse = (value: string) => [...value].reverse().join("");
 const [user, domain] = CONTACT_EMAIL.split("@");
 ---
 
 <button
   type="button"
-  class:list={["protected-email", className]}
+  class="protected-email"
   data-user={reverse(user)}
   data-domain={reverse(domain)}
 >
@@ -27,7 +26,6 @@ const [user, domain] = CONTACT_EMAIL.split("@");
     button.addEventListener("click", () => {
       const email = `${reverse(button.dataset.user ?? "")}@${reverse(button.dataset.domain ?? "")}`;
       const link = document.createElement("a");
-      link.className = button.className;
       link.href = `mailto:${email}`;
       link.textContent = email;
       button.replaceWith(link);
@@ -49,6 +47,6 @@ const [user, domain] = CONTACT_EMAIL.split("@");
     text-underline-offset: 3px;
   }
   .protected-email:hover {
-    text-decoration-color: var(--accent);
+    text-decoration-color: var(--fg);
   }
 </style>

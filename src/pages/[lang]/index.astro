@@ -60,7 +60,7 @@ const jsonLd = {
 
   <Section id="blog" title={texts.blog.latest}>
     <ArrowLink slot="action" href={`/${lang}/blog/`}>{texts.blog.viewAll}</ArrowLink>
-    <PostList posts={homePosts} lang={lang} />
+    <PostList posts={homePosts} />
     <LinkRow>
       <Button variant="wide" href={`/${lang}/blog/`}>{blogLinkLabel}</Button>
     </LinkRow>

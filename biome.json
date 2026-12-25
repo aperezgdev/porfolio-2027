@@ -9,16 +9,11 @@
     "includes": ["**", "!**/dist", "!**/.astro", "!pnpm-lock.yaml", "!public"]
   },
   "formatter": {
-    "enabled": true,
     "indentStyle": "space",
-    "indentWidth": 2,
-    "lineEnding": "lf",
     "lineWidth": 100
   },
   "linter": {
-    "enabled": true,
     "rules": {
-      "preset": "recommended",
       "suspicious": {
         "noVar": "error"
       },
@@ -27,27 +22,11 @@
       }
     }
   },
-  "javascript": {
-    "formatter": {
-      "quoteStyle": "double"
-    }
-  },
   "html": {
     "experimentalFullSupportEnabled": true,
     "formatter": {
       "enabled": true,
       "indentScriptAndStyle": true
-    },
-    "linter": {
-      "enabled": true
-    }
-  },
-  "assist": {
-    "enabled": true,
-    "actions": {
-      "source": {
-        "organizeImports": "on"
-      }
     }
   },
   "overrides": [
