@@ -1,0 +1,125 @@
+---
+import { type Lang, ui } from "../../i18n/ui";
+import type { BlogPost } from "../../lib/blog";
+import PostList from "./PostList.astro";
+import PostSort from "./PostSort.astro";
+import ProjectFilter from "./ProjectFilter.astro";
+
+interface Props {
+  lang: Lang;
+  posts: BlogPost[];
+}
+
+const { lang, posts } = Astro.props;
+---
+
+<div class="controls">
+  <ProjectFilter lang={lang} />
+  <PostSort lang={lang} />
+</div>
+<PostList posts={posts} variant="full" />
+<p class="no-matches" id="no-matches" role="status" hidden>{ui[lang].blog.noMatches}</p>
+
+{/* En línea para filtrar antes de pintar la lista y evitar un parpadeo. */}
+<script is:inline>
+  (() => {
+    const list = document.querySelector(".post-list");
+    const DEFAULTS = { project: "", sort: "newest" };
+    const posts = [...list.children];
+    const projectLinks = [...document.querySelectorAll("[data-filter]")];
+    const sortButtons = [...document.querySelectorAll(".post-sort button")];
+    const noMatches = document.getElementById("no-matches");
+    const languageSwitch = document.querySelector(".language-switch");
+
+    const byDate = (a, b) => a.dataset.published.localeCompare(b.dataset.published);
+    const comparators = {
+      newest: (a, b) => byDate(b, a),
+      oldest: byDate,
+      shortest: (a, b) => a.dataset.minutes - b.dataset.minutes || byDate(b, a),
+      longest: (a, b) => b.dataset.minutes - a.dataset.minutes || byDate(b, a),
+    };
+    const pointsUp = { newest: false, oldest: true, shortest: true, longest: false };
+    const allowedValues = {
+      project: projectLinks.map((link) => link.dataset.filter),
+      sort: Object.keys(comparators),
+    };
+
+    const readUrl = () => {
+      const params = new URLSearchParams(location.search);
+      return Object.fromEntries(
+        Object.entries(DEFAULTS).map(([key, fallback]) => {
+          const value = params.get(key);
+          return [key, allowedValues[key].includes(value) ? value : fallback];
+        }),
+      );
+    };
+
+    const toSearch = (state) => {
+      const changed = Object.entries(state).filter(([key, value]) => value !== DEFAULTS[key]);
+      return new URLSearchParams(changed).toString();
+    };
+
+    const render = () => {
+      const state = readUrl();
+      const { project, sort } = state;
+
+      for (const post of posts) post.hidden = project !== "" && post.dataset.project !== project;
+      list.append(...posts.toSorted(comparators[sort]));
+      noMatches.hidden = posts.some((post) => !post.hidden);
+
+      for (const link of projectLinks) {
+        link.search = toSearch({ ...state, project: link.dataset.filter });
+        if (link.dataset.filter === project) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+      }
+      for (const button of sortButtons) {
+        const { first, second, firstLabel, secondLabel } = button.dataset;
+        const isActive = sort === first || sort === second;
+        const shown = isActive ? sort : first;
+        button.setAttribute("aria-pressed", String(isActive));
+        button.dataset.direction = pointsUp[shown] ? "up" : "down";
+        button.title = shown === first ? firstLabel : secondLabel;
+        button.setAttribute("aria-label", button.title);
+      }
+      languageSwitch.search = toSearch(state);
+    };
+
+    const update = (change) => {
+      const search = toSearch({ ...readUrl(), ...change });
+      history.pushState(null, "", search ? `?${search}` : location.pathname);
+      render();
+    };
+
+    for (const link of projectLinks) {
+      link.addEventListener("click", (event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        if (!link.hasAttribute("aria-current")) update({ project: link.dataset.filter });
+      });
+    }
+    for (const button of sortButtons) {
+      button.addEventListener("click", () => {
+        const { first, second } = button.dataset;
+        update({ sort: readUrl().sort === first ? second : first });
+      });
+    }
+    addEventListener("popstate", render);
+
+    document.querySelector(".post-sort").hidden = false;
+    render();
+  })();
+</script>
+
+<style>
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+  }
+  .no-matches {
+    color: var(--muted);
+  }
+</style>

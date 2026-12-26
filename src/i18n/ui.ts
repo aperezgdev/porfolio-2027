@@ -38,9 +38,11 @@ export const ui = {
     projects: {
       title: "Proyectos",
       code: "Código",
+      posts: "Artículos",
       soon: "Próximamente",
       items: [
         {
+          id: "porfolio",
           name: "Porfolio y blog",
           text: "Mi sitio personal, donde comparto experiencia, proyectos y lo que voy aprendiendo.",
           tech: "Astro",
@@ -51,6 +53,7 @@ export const ui = {
           soon: false,
         },
         {
+          id: "comanda",
           name: "Comanda",
           text: "Sistema de pedidos para restaurante: una mesa compartida entre varios comensales, con servicios de pedidos, cocina y analítica comunicados por eventos, y un frontal mínimo para probarlo.",
           tech: "Go",
@@ -67,6 +70,18 @@ export const ui = {
       description:
         "Artículos de Alex Pérez García sobre desarrollo backend, arquitectura de software, diseño de sistemas e IA aplicada al desarrollo.",
       empty: "Todavía no hay entradas. Pronto.",
+      filterLabel: "Filtrar por proyecto",
+      filterAll: "Todos",
+      sort: {
+        label: "Ordenar por",
+        date: "Fecha",
+        length: "Lectura",
+        newest: "más recientes primero",
+        oldest: "más antiguos primero",
+        shortest: "más cortos primero",
+        longest: "más largos primero",
+      },
+      noMatches: "Todavía no hay artículos con estos filtros.",
       all: "Ir al blog",
       back: "Volver",
       readTime: "min de lectura",
@@ -117,9 +132,11 @@ export const ui = {
     projects: {
       title: "Projects",
       code: "Code",
+      posts: "Posts",
       soon: "Coming soon",
       items: [
         {
+          id: "porfolio",
           name: "Portfolio & blog",
           text: "My personal site, where I share experience, projects and what I'm learning.",
           tech: "Astro",
@@ -130,6 +147,7 @@ export const ui = {
           soon: false,
         },
         {
+          id: "comanda",
           name: "Comanda",
           text: "Restaurant ordering system: a shared table with several diners, ordering, kitchen and analytics services communicating through events, and a minimal front end to try it out.",
           tech: "Go",
@@ -146,6 +164,18 @@ export const ui = {
       description:
         "Posts by Alex Pérez García about backend development, software architecture, system design and AI in software development.",
       empty: "No posts yet. Soon.",
+      filterLabel: "Filter by project",
+      filterAll: "All",
+      sort: {
+        label: "Sort by",
+        date: "Date",
+        length: "Length",
+        newest: "newest first",
+        oldest: "oldest first",
+        shortest: "shortest first",
+        longest: "longest first",
+      },
+      noMatches: "No posts match these filters yet.",
       all: "Go to the blog",
       back: "Back",
       readTime: "min read",
@@ -164,4 +194,5 @@ export const ui = {
 } as const;
 
 export type Project = (typeof ui)[Lang]["projects"]["items"][number];
+export const projectIds = ui.es.projects.items.map(({ id }) => id);
 export type ExperienceEntry = (typeof ui)[Lang]["experience"]["items"][number];

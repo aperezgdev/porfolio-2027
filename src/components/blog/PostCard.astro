@@ -1,5 +1,10 @@
 ---
-import { type BlogPost, formatPostMeta, postTransitionNames } from "../../lib/blog";
+import {
+  type BlogPost,
+  formatPostMeta,
+  postTransitionNames,
+  readingTimeInMinutes,
+} from "../../lib/blog";
 import ArrowLink from "../ui/ArrowLink.astro";
 import TagList from "../ui/TagList.astro";
 
@@ -12,7 +17,12 @@ const { post, variant } = Astro.props;
 const transitionNames = postTransitionNames(post);
 ---
 
-<li class:list={["post-card", `post-card-${variant}`]}>
+<li
+  class:list={["post-card", `post-card-${variant}`]}
+  data-project={post.data.project}
+  data-published={post.data.publishedDate}
+  data-minutes={readingTimeInMinutes(post)}
+>
   <span class="meta" style={{ viewTransitionName: transitionNames.meta }}
     >{formatPostMeta(post)}</span
   >
@@ -36,6 +46,9 @@ const transitionNames = postTransitionNames(post);
     transition:
       transform 0.2s ease,
       border-color 0.2s ease;
+  }
+  .post-card[hidden] {
+    display: none;
   }
   .post-card :global(a)::after {
     content: "";

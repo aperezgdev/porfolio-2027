@@ -1,0 +1,88 @@
+---
+import { type Lang, ui } from "../../i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { sort } = ui[Astro.props.lang].blog;
+const criteria = [
+  { name: sort.date, first: "newest", second: "oldest" },
+  { name: sort.length, first: "shortest", second: "longest" },
+] as const;
+---
+
+<fieldset class="post-sort" aria-label={sort.label} hidden>
+  {criteria.map(({ name, first, second }) => (
+    <button
+      type="button"
+      data-first={first}
+      data-second={second}
+      data-first-label={`${name}: ${sort[first]}`}
+      data-second-label={`${name}: ${sort[second]}`}
+    >
+      {name}
+      <svg
+        viewBox="0 0 24 24"
+        width="14"
+        height="14"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M12 5v14M6 13l6 6 6-6" />
+      </svg>
+    </button>
+  ))}
+</fieldset>
+
+<style>
+  .post-sort {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    display: flex;
+    gap: 1.25rem;
+    font-size: 0.85rem;
+  }
+  .post-sort[hidden] {
+    display: none;
+  }
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.3rem 0;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font: inherit;
+    cursor: pointer;
+    transition: color 0.15s;
+  }
+  button:hover,
+  button[aria-pressed="true"] {
+    color: var(--fg);
+  }
+  button[aria-pressed="true"] {
+    font-weight: 600;
+  }
+  svg {
+    opacity: 0;
+    transition:
+      opacity 0.15s,
+      transform 0.2s ease;
+  }
+  button:hover svg {
+    opacity: 0.5;
+  }
+  button[aria-pressed="true"] svg {
+    opacity: 1;
+  }
+  button[data-direction="up"] svg {
+    transform: rotate(180deg);
+  }
+</style>

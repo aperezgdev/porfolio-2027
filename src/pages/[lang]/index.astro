@@ -49,8 +49,10 @@ const jsonLd = {
     <ul class="project-list">
       {texts.projects.items.map((project, index) => (
         <ProjectCard
+          lang={lang}
           project={project}
           codeLabel={texts.projects.code}
+          postsLabel={texts.projects.posts}
           comingSoonLabel={texts.projects.soon}
           priority={index === 0}
         />
@@ -83,5 +85,10 @@ const jsonLd = {
   .project-list {
     display: grid;
     gap: 1rem;
+  }
+  @media (min-width: 850px) {
+    .project-list {
+      grid-auto-rows: 1fr;
+    }
   }
 </style>

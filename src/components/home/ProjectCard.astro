@@ -1,14 +1,17 @@
 ---
 import type { ImageMetadata } from "astro";
-import type { Project } from "../../i18n/ui";
+import type { Lang, Project } from "../../i18n/ui";
+import BookIcon from "../icons/BookIcon.astro";
 import GithubIcon from "../icons/GithubIcon.astro";
 import ArrowLink from "../ui/ArrowLink.astro";
 import Button from "../ui/Button.astro";
 import ThemedImage from "../ui/ThemedImage.astro";
 
 interface Props {
+  lang: Lang;
   project: Project;
   codeLabel: string;
+  postsLabel: string;
   comingSoonLabel: string;
   priority?: boolean;
 }
@@ -17,7 +20,7 @@ const images = import.meta.glob<{ default: ImageMetadata }>("../../assets/projec
   eager: true,
 });
 
-const { project, codeLabel, comingSoonLabel, priority = false } = Astro.props;
+const { lang, project, codeLabel, postsLabel, comingSoonLabel, priority = false } = Astro.props;
 const imageFor = (theme: "light" | "dark") =>
   images[`../../assets${project.image}-${theme}.webp`]?.default;
 const lightImage = imageFor("light");
@@ -53,14 +56,18 @@ const darkImage = imageFor("dark");
       <span>{project.tech}</span>
     </div>
     <p>{project.text}</p>
-    {project.demo && (
-      <div class="actions">
+    <div class="actions">
+      {project.demo && (
         <Button href={project.href}>
           <GithubIcon slot="icon" />
           {codeLabel}
         </Button>
-      </div>
-    )}
+      )}
+      <Button href={`/${lang}/blog/?project=${project.id}`}>
+        <BookIcon slot="icon" />
+        {postsLabel}
+      </Button>
+    </div>
   </div>
 </li>
 
@@ -96,9 +103,13 @@ const darkImage = imageFor("dark");
     overflow: hidden;
     border: 1px solid var(--line);
     background: var(--surface);
-    align-self: start;
+    position: relative;
+    align-self: stretch;
+    justify-self: stretch;
   }
   .screenshot-frame :global(.project-screenshot) {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -119,6 +130,8 @@ const darkImage = imageFor("dark");
     background-size: 1.25rem 1.25rem;
   }
   .info {
+    display: flex;
+    flex-direction: column;
     min-width: 0;
   }
   .title-row {
@@ -139,7 +152,10 @@ const darkImage = imageFor("dark");
   }
   .actions {
     display: flex;
-    margin-top: 0.9rem;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: auto;
+    padding-top: 0.9rem;
     position: relative;
     z-index: 1;
   }

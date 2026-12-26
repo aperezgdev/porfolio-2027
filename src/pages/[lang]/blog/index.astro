@@ -1,5 +1,5 @@
 ---
-import PostList from "../../../components/blog/PostList.astro";
+import PostBrowser from "../../../components/blog/PostBrowser.astro";
 import { type Lang, languageCodes, ui } from "../../../i18n/ui";
 import Base from "../../../layouts/Base.astro";
 import { getPostsNewestFirst } from "../../../lib/blog";
@@ -22,7 +22,7 @@ const posts = await getPostsNewestFirst(lang);
     {posts.length === 0 ? (
       <p class="empty">{texts.blog.empty}</p>
     ) : (
-      <PostList posts={posts} variant="full" />
+      <PostBrowser lang={lang} posts={posts} />
     )}
     <a class="back" href={withBase(`/${lang}/`)}>← {texts.blog.back}</a>
   </section>

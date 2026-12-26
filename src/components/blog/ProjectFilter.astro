@@ -1,0 +1,48 @@
+---
+import { type Lang, ui } from "../../i18n/ui";
+import { withBase } from "../../lib/url";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { blog, projects } = ui[lang];
+const blogPath = withBase(`/${lang}/blog/`);
+---
+
+<nav class="project-filter" aria-label={blog.filterLabel}>
+  <a href={blogPath} data-filter="" aria-current="true">{blog.filterAll}</a>
+  {projects.items.map(({ id, name }) => (
+    <a href={`${blogPath}?project=${id}`} data-filter={id}>
+      {name}
+    </a>
+  ))}
+</nav>
+
+<style>
+  .project-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+  }
+  a {
+    padding: 0.3rem 0.75rem;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    text-decoration: none;
+    transition:
+      color 0.15s,
+      border-color 0.15s;
+  }
+  a:hover {
+    border-color: var(--fg);
+    color: var(--fg);
+  }
+  a[aria-current] {
+    border-color: var(--fg);
+    background: var(--fg);
+    color: var(--bg);
+  }
+</style>
