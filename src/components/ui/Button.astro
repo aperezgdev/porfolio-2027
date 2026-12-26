@@ -17,15 +17,16 @@ const { href, variant = "light" } = Astro.props;
 <style>
   :global(.button-light) {
     padding: 0.4rem 0.8rem;
-    border: 1px solid #a8a29e;
-    background: #fff;
-    color: #1c1917;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--fg);
     font-size: 0.85rem;
     text-decoration: none;
     transition: border-color 0.15s;
   }
-  :global(.button-light:hover) {
-    border-color: #1c1917;
+  :global(.button-light:hover),
+  :global(.button-light:focus-visible) {
+    border-color: var(--fg);
   }
   :global(.button-wide) {
     flex: 1;
