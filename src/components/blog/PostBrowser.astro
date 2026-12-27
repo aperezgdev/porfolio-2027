@@ -1,6 +1,6 @@
 ---
 import { type Lang, ui } from "../../i18n/ui";
-import type { BlogPost } from "../../lib/blog";
+import { type BlogPost, hasPostsAbout } from "../../lib/blog";
 import PostList from "./PostList.astro";
 import PostSort from "./PostSort.astro";
 import ProjectFilter from "./ProjectFilter.astro";
@@ -11,14 +11,14 @@ interface Props {
 }
 
 const { lang, posts } = Astro.props;
+const projectsWithPosts = ui[lang].projects.items.filter(({ id }) => hasPostsAbout(posts, id));
 ---
 
 <div class="controls">
-  <ProjectFilter lang={lang} />
+  {projectsWithPosts.length > 0 && <ProjectFilter lang={lang} projects={projectsWithPosts} />}
   <PostSort lang={lang} />
 </div>
 <PostList posts={posts} variant="full" />
-<p class="no-matches" id="no-matches" role="status" hidden>{ui[lang].blog.noMatches}</p>
 
 {/* En línea para filtrar antes de pintar la lista y evitar un parpadeo. */}
 <script is:inline>
@@ -28,7 +28,6 @@ const { lang, posts } = Astro.props;
     const posts = [...list.children];
     const projectLinks = [...document.querySelectorAll("[data-filter]")];
     const sortButtons = [...document.querySelectorAll(".post-sort button")];
-    const noMatches = document.getElementById("no-matches");
     const languageSwitch = document.querySelector(".language-switch");
 
     const byDate = (a, b) => a.dataset.published.localeCompare(b.dataset.published);
@@ -65,7 +64,6 @@ const { lang, posts } = Astro.props;
 
       for (const post of posts) post.hidden = project !== "" && post.dataset.project !== project;
       list.append(...posts.toSorted(comparators[sort]));
-      noMatches.hidden = posts.some((post) => !post.hidden);
 
       for (const link of projectLinks) {
         link.search = toSearch({ ...state, project: link.dataset.filter });
@@ -118,8 +116,5 @@ const { lang, posts } = Astro.props;
     justify-content: space-between;
     gap: 1rem;
     width: 100%;
-  }
-  .no-matches {
-    color: var(--muted);
   }
 </style>

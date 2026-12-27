@@ -1,19 +1,20 @@
 ---
-import { type Lang, ui } from "../../i18n/ui";
+import { type Lang, type Project, ui } from "../../i18n/ui";
 import { withBase } from "../../lib/url";
 
 interface Props {
   lang: Lang;
+  projects: Project[];
 }
 
-const { lang } = Astro.props;
-const { blog, projects } = ui[lang];
+const { lang, projects } = Astro.props;
+const { blog } = ui[lang];
 const blogPath = withBase(`/${lang}/blog/`);
 ---
 
 <nav class="project-filter" aria-label={blog.filterLabel}>
   <a href={blogPath} data-filter="" aria-current="true">{blog.filterAll}</a>
-  {projects.items.map(({ id, name }) => (
+  {projects.map(({ id, name }) => (
     <a href={`${blogPath}?project=${id}`} data-filter={id}>
       {name}
     </a>

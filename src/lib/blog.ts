@@ -31,6 +31,9 @@ export const postTransitionNames = ({ data }: BlogPost) => ({
   meta: `post-meta-${data.translationKey}`,
 });
 
+export const hasPostsAbout = (posts: BlogPost[], projectId: string) =>
+  posts.some(({ data }) => data.project === projectId);
+
 export const getPostsNewestFirst = async (lang: Lang) => {
   const posts = await getCollection("blog", ({ data }) => data.language === lang);
   return posts.sort((a, b) => b.data.publishedDate.localeCompare(a.data.publishedDate));

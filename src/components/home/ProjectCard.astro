@@ -10,6 +10,7 @@ import ThemedImage from "../ui/ThemedImage.astro";
 interface Props {
   lang: Lang;
   project: Project;
+  hasPosts: boolean;
   codeLabel: string;
   postsLabel: string;
   comingSoonLabel: string;
@@ -20,7 +21,15 @@ const images = import.meta.glob<{ default: ImageMetadata }>("../../assets/projec
   eager: true,
 });
 
-const { lang, project, codeLabel, postsLabel, comingSoonLabel, priority = false } = Astro.props;
+const {
+  lang,
+  project,
+  hasPosts,
+  codeLabel,
+  postsLabel,
+  comingSoonLabel,
+  priority = false,
+} = Astro.props;
 const imageFor = (theme: "light" | "dark") =>
   images[`../../assets${project.image}-${theme}.webp`]?.default;
 const lightImage = imageFor("light");
@@ -56,18 +65,22 @@ const darkImage = imageFor("dark");
       <span>{project.tech}</span>
     </div>
     <p>{project.text}</p>
-    <div class="actions">
-      {project.demo && (
-        <Button href={project.href}>
-          <GithubIcon slot="icon" />
-          {codeLabel}
-        </Button>
-      )}
-      <Button href={`/${lang}/blog/?project=${project.id}`}>
-        <BookIcon slot="icon" />
-        {postsLabel}
-      </Button>
-    </div>
+    {(project.demo || hasPosts) && (
+      <div class="actions">
+        {project.demo && (
+          <Button href={project.href}>
+            <GithubIcon slot="icon" />
+            {codeLabel}
+          </Button>
+        )}
+        {hasPosts && (
+          <Button href={`/${lang}/blog/?project=${project.id}`}>
+            <BookIcon slot="icon" />
+            {postsLabel}
+          </Button>
+        )}
+      </div>
+    )}
   </div>
 </li>
 
