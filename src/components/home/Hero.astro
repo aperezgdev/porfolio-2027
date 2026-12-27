@@ -4,7 +4,7 @@ import type { Lang } from "../../i18n/ui";
 import { ui } from "../../i18n/ui";
 import { withBase } from "../../lib/url";
 import GithubIcon from "../icons/GithubIcon.astro";
-import LinkedinIcon from "../icons/LinkedinIcon.astro";
+import TwitterIcon from "../icons/TwitterIcon.astro";
 import ArrowLink from "../ui/ArrowLink.astro";
 import LinkRow from "../ui/LinkRow.astro";
 import ProtectedEmail from "../ui/ProtectedEmail.astro";
@@ -29,9 +29,9 @@ const pdfUrl = new URL(withBase(CV_PDF_PATHS[lang]), Astro.site).href;
       <GithubIcon slot="icon" />
       GitHub
     </ArrowLink>
-    <ArrowLink href="https://linkedin.com/in/aperezgdev">
-      <LinkedinIcon slot="icon" />
-      LinkedIn
+    <ArrowLink href="https://x.com/aperezgdev">
+      <TwitterIcon slot="icon" />
+      Twitter
     </ArrowLink>
     <ArrowLink href={pdfUrl}>{hero.cv}</ArrowLink>
     <ProtectedEmail label={hero.email} />
