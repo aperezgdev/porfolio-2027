@@ -9,4 +9,5 @@ export const GET: APIRoute = () =>
     subtitle: "Java · Spring · Go · TypeScript",
     footerStart: "Portfolio & blog",
     footerEnd: "github.com/aperezgdev",
+    showAvatar: true,
   });
