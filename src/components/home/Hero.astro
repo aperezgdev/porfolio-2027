@@ -8,6 +8,7 @@ import TwitterIcon from "../icons/TwitterIcon.astro";
 import ArrowLink from "../ui/ArrowLink.astro";
 import LinkRow from "../ui/LinkRow.astro";
 import ProtectedEmail from "../ui/ProtectedEmail.astro";
+import Avatar from "./Avatar.astro";
 import TypedName from "./TypedName.astro";
 
 interface Props {
@@ -36,10 +37,12 @@ const pdfUrl = new URL(withBase(CV_PDF_PATHS[lang]), Astro.site).href;
     <ArrowLink href={pdfUrl}>{hero.cv}</ArrowLink>
     <ProtectedEmail label={hero.email} />
   </LinkRow>
+  <Avatar />
 </section>
 
 <style>
   .hero {
+    position: relative;
     padding: 4rem 0 3rem;
   }
 </style>

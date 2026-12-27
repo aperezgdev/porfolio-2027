@@ -108,7 +108,7 @@ p {
 
   :root:not([data-view-transition]) {
     header,
-    .hero > :not(h1),
+    .hero > :not(h1, .avatar),
     section h2,
     .project-list > li,
     .experience-list > li,
