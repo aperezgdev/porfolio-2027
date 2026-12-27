@@ -14,22 +14,13 @@ interface Props {
   codeLabel: string;
   postsLabel: string;
   comingSoonLabel: string;
-  priority?: boolean;
 }
 
 const images = import.meta.glob<{ default: ImageMetadata }>("../../assets/projects/*.webp", {
   eager: true,
 });
 
-const {
-  lang,
-  project,
-  hasPosts,
-  codeLabel,
-  postsLabel,
-  comingSoonLabel,
-  priority = false,
-} = Astro.props;
+const { lang, project, hasPosts, codeLabel, postsLabel, comingSoonLabel } = Astro.props;
 const imageFor = (theme: "light" | "dark") =>
   images[`../../assets${project.image}-${theme}.webp`]?.default;
 const lightImage = imageFor("light");
@@ -44,7 +35,6 @@ const darkImage = imageFor("dark");
         lightSrc={lightImage}
         darkSrc={darkImage}
         alt={project.imageAlt}
-        priority={priority}
       />
     ) : (
       <div class="screenshot-placeholder" aria-hidden="true">
@@ -112,7 +102,7 @@ const darkImage = imageFor("dark");
     text-decoration-color: var(--muted);
   }
   .screenshot-frame {
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 4 / 3;
     overflow: hidden;
     border: 1px solid var(--line);
     background: var(--surface);

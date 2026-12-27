@@ -6,28 +6,30 @@ interface Props {
   lightSrc: ImageMetadata;
   darkSrc: ImageMetadata;
   alt: string;
-  priority?: boolean;
   class?: string;
 }
 
-const { lightSrc, darkSrc, alt, priority, class: className } = Astro.props;
-const widths = [480, 800];
-const sizes = "(min-width: 768px) 480px, 100vw";
+const { lightSrc, darkSrc, alt, class: className } = Astro.props;
+const widths = [206, 258, 309, 412, 618];
+const sizes = "(min-width: 641px) 206px, calc(100vw - 97px)";
 ---
 
 <Image
   class:list={["themed-image-light", className]}
   src={lightSrc}
   alt={alt}
+  width={412}
   widths={widths}
+  quality={75}
   sizes={sizes}
-  priority={priority}
 />
 <Image
   class:list={["themed-image-dark", className]}
   src={darkSrc}
   alt={alt}
+  width={412}
   widths={widths}
+  quality={75}
   sizes={sizes}
 />
 

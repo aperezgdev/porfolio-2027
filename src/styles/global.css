@@ -115,47 +115,47 @@ p {
     #blog li,
     #blog .link-row,
     footer {
-      animation: enter 0.4s ease-out backwards;
+      animation: enter 0.15s ease-out backwards;
     }
     .hero-greeting {
-      animation-delay: 50ms !important;
+      animation-delay: 15ms !important;
     }
     .hero-role {
-      animation-delay: 450ms !important;
+      animation-delay: 135ms !important;
     }
     .hero-bio {
-      animation-delay: 500ms !important;
+      animation-delay: 150ms !important;
     }
     .hero .link-row {
-      animation-delay: 550ms;
+      animation-delay: 165ms;
     }
     #projects h2 {
-      animation-delay: 600ms;
+      animation-delay: 180ms;
     }
     #projects li:nth-child(1) {
-      animation-delay: 650ms;
+      animation-delay: 195ms;
     }
     #projects li:nth-child(2) {
-      animation-delay: 700ms;
+      animation-delay: 210ms;
     }
     #blog h2 {
-      animation-delay: 750ms;
+      animation-delay: 225ms;
     }
     #blog li,
     #blog .link-row {
-      animation-delay: 800ms;
+      animation-delay: 240ms;
     }
     #experience h2 {
-      animation-delay: 850ms;
+      animation-delay: 255ms;
     }
     .experience-list > li:nth-child(1) {
-      animation-delay: 900ms;
+      animation-delay: 270ms;
     }
     .experience-list > li:nth-child(2) {
-      animation-delay: 950ms;
+      animation-delay: 285ms;
     }
     footer {
-      animation-delay: 1000ms;
+      animation-delay: 300ms;
     }
   }
 }

@@ -47,7 +47,7 @@ const jsonLd = {
 
   <Section id="projects" title={texts.projects.title}>
     <ul class="project-list">
-      {texts.projects.items.map((project, index) => (
+      {texts.projects.items.map((project) => (
         <ProjectCard
           lang={lang}
           project={project}
@@ -55,7 +55,6 @@ const jsonLd = {
           codeLabel={texts.projects.code}
           postsLabel={texts.projects.posts}
           comingSoonLabel={texts.projects.soon}
-          priority={index === 0}
         />
       ))}
     </ul>

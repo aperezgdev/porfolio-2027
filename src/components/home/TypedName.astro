@@ -21,6 +21,8 @@ const { name } = Astro.props;
     let typedCharacters = 0;
     const caret = document.createElement("span");
     caret.className = "caret";
+    const heading = nameElement.parentElement;
+    heading.style.minHeight = `${heading.offsetHeight}px`;
     nameElement.textContent = "";
     const textNode = document.createTextNode("");
     nameElement.append(textNode, caret);
