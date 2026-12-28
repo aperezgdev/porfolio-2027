@@ -95,6 +95,18 @@ export const ui = {
       home: "Volver al inicio",
       blog: "Ir al blog",
     },
+    slotMachine: {
+      label: "Tragaperras secreta",
+      intro: "¡Te sabes el código! Ahí va una tirada.",
+      spinning: "Rrrrrrrr…",
+      suspense: "Espera, espera…",
+      win: "¡Premio! Hoy invita la casa.",
+      lose: ["¡Uy, casi! Otra.", "Gana la casa. De momento.", "En mi máquina funcionaba…"],
+      soundOn: "Sonido: sí",
+      soundOff: "Sonido: no",
+      spin: "Tirar otra vez",
+      close: "Cerrar",
+    },
   },
   en: {
     seo: {
@@ -187,6 +199,18 @@ export const ui = {
       text: "The page you're looking for doesn't exist or has moved.",
       home: "Back to home",
       blog: "Go to the blog",
+    },
+    slotMachine: {
+      label: "Secret slot machine",
+      intro: "You know the code! Here goes a spin.",
+      spinning: "Rrrrrrrr…",
+      suspense: "Wait for it…",
+      win: "Jackpot! This one's on the house.",
+      lose: ["Ooh, so close! Again.", "The house wins. For now.", "It worked on my machine…"],
+      soundOn: "Sound: on",
+      soundOff: "Sound: off",
+      spin: "Spin again",
+      close: "Close",
     },
   },
 } as const;
